@@ -3,5 +3,6 @@ Allow: /
 Disallow: /admin/
 Disallow: /login/
 Disallow: /desktop/f/
+Allow: /desktop/f/notes/
 
 Sitemap: https://cotoaleksandra.com/sitemap.xml
