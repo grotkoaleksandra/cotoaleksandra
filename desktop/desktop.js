@@ -75,7 +75,12 @@ function setActiveIcon(name) {
 }
 
 function wireWindow(win) {
-  win.querySelector('[data-close]').addEventListener('click', () => closeWindow(win));
+  // Close on pointerdown, not click: on touch screens the title bar's
+  // touch-action:none (for dragging) can swallow the synthetic click,
+  // so the X looked dead on phones. Keyboard Enter still fires click.
+  const closeBtn = win.querySelector('[data-close]');
+  closeBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); closeWindow(win); });
+  closeBtn.addEventListener('click', () => { if (!win.hidden) closeWindow(win); });
   win.addEventListener('pointerdown', () => bringToFront(win));
   // Drag by the title bar (not on phones, where windows are full screen).
   const bar = win.querySelector('.title-bar');
