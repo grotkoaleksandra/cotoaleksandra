@@ -3,30 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aleksandra (Ola) Grotkowska · cotoaleksandra · designer</title>
-  <meta name="description" content="Aleksandra (Ola) Grotkowska, aka cotoaleksandra: digital designer, web designer, video editor and art director based in Warsaw. Selected work for Piękna Gallery, Usta Magazine, Łąka i Las and Tarocik.">
-  <meta name="author" content="Aleksandra Grotkowska">
+  <!-- The home page: a basic page about Ola, until the real portfolio is ready.
+       A column of categories, one shown at a time. To add one: a link in .cats
+       + a <section> with the same id. The Windows 98 desktop: /desktop/.
+       The earlier locked portfolio: /portfolio-old/. -->
+  <script>
+    // Folder links from when the desktop was the home page (/#sari) go to /desktop/#sari.
+    // Names of sections here, now or before, stay on this page.
+    (function () {
+      var h = location.hash.slice(1);
+      var here = ['home', 'work', 'sketchbooks', 'contact', 'about', 'experience', 'tarocik', 'showcase', 'top'];
+      if (/^[a-z0-9][a-z0-9-]*$/.test(h) && here.indexOf(h) < 0) location.replace('desktop/#' + h);
+    })();
+  </script>
+  <title>cotoaleksandra · Aleksandra (Ola) Grotkowska, designer in Warsaw</title>
+  <meta name="description" content="Aleksandra (Ola) Grotkowska, aka cotoaleksandra: digital designer, web designer, video editor and art director based in Warsaw.">
   <link rel="canonical" href="https://cotoaleksandra.com/">
-  <!-- Link previews (Facebook, LinkedIn, WhatsApp, X…). og.jpg is 1200×630. -->
+  <meta name="robots" content="max-image-preview:large">
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="cotoaleksandra">
-  <meta property="og:title" content="Aleksandra (Ola) Grotkowska — cotoaleksandra">
+  <meta property="og:title" content="Aleksandra (Ola) Grotkowska · cotoaleksandra">
   <meta property="og:description" content="Digital designer, web designer, video editor and art director based in Warsaw.">
   <meta property="og:url" content="https://cotoaleksandra.com/">
-  <meta property="og:image" content="https://cotoaleksandra.com/work/og.jpg">
+  <meta property="og:image" content="https://cotoaleksandra.com/work/ola/preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Aleksandra (Ola) Grotkowska, digital designer in Warsaw — cotoaleksandra.com">
-  <meta property="og:locale" content="en_GB">
-  <meta property="profile:first_name" content="Aleksandra">
-  <meta property="profile:last_name" content="Grotkowska">
+  <meta property="og:image:alt" content="Aleksandra (Ola) Grotkowska by a window with her dog Karol">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Aleksandra (Ola) Grotkowska — cotoaleksandra">
-  <meta name="twitter:description" content="Digital designer, web designer, video editor and art director based in Warsaw.">
-  <meta name="twitter:image" content="https://cotoaleksandra.com/work/og.jpg">
-  <meta name="twitter:image:alt" content="Aleksandra (Ola) Grotkowska, digital designer in Warsaw — cotoaleksandra.com">
-  <!-- Who this site belongs to, for search engines. sameAs lists only her real
-       profiles: the ones linked with rel="me" in the footer, plus her Usta author page. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,7 +43,10 @@
         "alternateName": ["Ola Grotkowska", "cotoaleksandra", "coto aleksandra"],
         "jobTitle": ["Digital Designer", "Web Designer", "Video Editor", "Art Director"],
         "description": "Digital designer, web designer, video editor and art director based in Warsaw.",
-        "image": "https://cotoaleksandra.com/work/og.jpg",
+        "image": [
+          "https://cotoaleksandra.com/work/ola/aleksandra-ola-grotkowska-with-dog.jpg",
+          "https://cotoaleksandra.com/work/ola/aleksandra-ola-grotkowska.jpg"
+        ],
         "url": "https://cotoaleksandra.com/",
         "address": {
           "@type": "PostalAddress",
@@ -70,126 +76,210 @@
         "@id": "https://cotoaleksandra.com/#profilepage",
         "url": "https://cotoaleksandra.com/",
         "name": "Aleksandra (Ola) Grotkowska · cotoaleksandra",
-        "description": "Ola’s desktop: a Windows 98 playground with prototypes, experiments and her dog Karol.",
+        "description": "Aleksandra (Ola) Grotkowska, designer and art director based in Warsaw: previous work and contact.",
         "isPartOf": { "@id": "https://cotoaleksandra.com/#website" },
         "mainEntity": { "@id": "https://cotoaleksandra.com/#person" },
-        "primaryImageOfPage": "https://cotoaleksandra.com/work/og.jpg"
+        "primaryImageOfPage": "https://cotoaleksandra.com/work/ola/aleksandra-ola-grotkowska-with-dog.jpg"
       }
     ]
   }
   </script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/98.css@0.1.21/dist/98.css">
-  <link rel="stylesheet" href="desktop/desktop.css?v=5">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.8em' x='10' font-size='80'>✳</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #e9e8e4; --fg: #2a2926; --mute: #6a6863; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--fg); font: 400 18px/1.5 "Inter Tight", "Helvetica Neue", Arial, sans-serif; }
+    a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 48px; padding: 32px; }
+    .side { position: sticky; top: 32px; align-self: start; }
+    .name { font-size: 18px; font-weight: 500; line-height: 1.3; margin-bottom: 32px; }
+    .cats a { display: inline-block; padding: 4px 0; color: var(--mute); text-decoration: none; }
+    .cats a:hover { color: var(--fg); }
+    .cats a[aria-current] { color: var(--fg); text-decoration: underline; }
+    section:focus { outline: none; }
+    .js section:not(.is-on) { display: none; }
+    html:not(.js) section { margin-bottom: 72px; }
+    .big { max-width: 21em; font-size: clamp(24px, 2.3vw, 34px); font-weight: 500; line-height: 1.22; letter-spacing: -.02em; text-wrap: pretty; }
+    .big + .big { margin-top: .8em; }
+    .name a { text-decoration: none; }
+    .hello { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: end; }
+    .main-photo { height: calc(100vh - 140px); min-height: 480px; width: auto; max-width: 44vw; object-fit: cover; }
+    /* Work: loose tiles in mixed sizes. --c = columns, --cs = columns on
+       phones, --y = how far it drops. Give a second set of three .tile { grid-row: 2 }. */
+    .projects { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 28px; align-items: start; max-width: 1200px; padding-bottom: 48px; }
+    .tile { grid-column: var(--c); grid-row: 1; margin-top: var(--y, 0); }
+    .tile__open { position: relative; display: block; text-decoration: none; }
+    .tile__open img { width: 100%; transition: opacity .2s; }
+    .tile__open:hover img { opacity: .82; }
+    .js .tile__about { display: none; }
+    .pop { width: min(820px, calc(100vw - 40px)); max-height: calc(100dvh - 40px); margin: auto; padding: 24px; border: 0; background: var(--bg); color: var(--fg); overflow: auto; }
+    .pop::backdrop { background: rgb(42 41 38 / .6); }
+    .pop__bar { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 16px; }
+    .pop__bar h2 { font-size: 26px; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
+    .pop__close { padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+    .pop img { width: 100%; aspect-ratio: 40 / 21; object-fit: cover; }
+    .pop__text { margin-top: 18px; max-width: 34em; }
+    .pop__text p + p { margin-top: 12px; }
+    .pages { columns: 2; column-gap: 16px; max-width: 1100px; }
+    .pages img { width: 100%; margin-bottom: 16px; break-inside: avoid; }
+    .foot { padding: 0 32px 32px; }
+    .foot a { display: inline-block; padding: 7px 16px; border: 1px solid currentColor; font-size: 16px; text-decoration: none; }
+    .foot a:hover { background: var(--fg); color: var(--bg); }
+    /* Narrow windows keep the column on the left; only phones move it to the top. */
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 130px minmax(0, 1fr); gap: 24px; padding: 24px; }
+      .side { top: 24px; }
+      .foot { padding: 0 24px 24px; }
+      .hello { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .main-photo { width: 100%; height: auto; min-height: 0; max-width: 520px; }
+    }
+    @media (max-width: 480px) {
+      .layout { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+      .side { position: static; }
+      .foot { padding: 0 20px 20px; }
+      .name { margin-bottom: 8px; }
+      .cats { display: flex; flex-wrap: wrap; gap: 0 22px; }
+      .pages { columns: 1; }
+      .projects { row-gap: 32px; }
+      .tile { grid-column: var(--cs); grid-row: auto; margin-top: 0; }
+      .pop { padding: 18px; }
+      .cats a { padding: 9px 0; }
+    }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <div class="layout">
+    <header class="side">
+      <h1 class="name"><a href="#home">Aleksandra (Ola)<br>Grotkowska</a></h1>
+      <nav aria-label="Categories">
+        <ul class="cats">
+          <li><a href="#work">work</a></li>
+          <!-- hidden until the pages are in: <li><a href="#sketchbooks">sketchbooks</a></li> -->
+          <li><a href="#contact">contact</a></li>
+        </ul>
+      </nav>
+    </header>
 
-  <main class="desk" id="desk">
-
-    <!-- Desktop icons. Folders: data-src = an open folder's page;
-         data-lock = a locked folder's encrypted page (see desktop/tools/lock.mjs).
-         Paths are relative to the site root; the folders live in desktop/f/. -->
-    <nav class="icons" aria-label="Desktop">
-      <button class="icon" data-open="welcome" data-karol="start here: what this desktop is.">
-        <span class="icon__file" data-ext="txt"></span>
-        <span class="icon__label">read me.txt</span>
-      </button>
-      <button class="icon" data-folder="karol" data-title="Karol" data-src="desktop/f/karol/" data-karol="my folder! it’s mostly pictures of me.">
-        <span class="icon__folder"></span>
-        <span class="icon__label">Karol</span>
-      </button>
-      <button class="icon" data-folder="demo" data-title="demo" data-lock="desktop/f/demo.lock.json" data-karol="this one’s locked. ask Ola for the password.">
-        <span class="icon__folder"><span class="icon__lock" aria-hidden="true"></span></span>
-        <span class="icon__label">demo</span>
-      </button>
-      <button class="icon" data-folder="sari" data-title="sari" data-lock="desktop/f/sari.lock.json" data-karol="sari’s folder. locked. she knows the password.">
-        <span class="icon__folder"><span class="icon__lock" aria-hidden="true"></span></span>
-        <span class="icon__label">sari</span>
-      </button>
-      <button class="icon" data-folder="to-buy" data-title="to buy" data-lock="desktop/f/to-buy.lock.json" data-karol="Ola’s shopping list. locked, so I can’t add treats.">
-        <span class="icon__folder"><span class="icon__lock" aria-hidden="true"></span></span>
-        <span class="icon__label">to buy</span>
-      </button>
-      <button class="icon" data-folder="poker" data-title="poker school" data-src="desktop/f/poker/" data-karol="poker school! I can’t hold the cards, but I’ll watch.">
-        <span class="icon__folder"></span>
-        <span class="icon__label">poker</span>
-      </button>
-      <!-- Shortcuts. DB folders from /admin/ are added before the first one. -->
-      <button class="icon icon--shortcut" data-portfolio="portfolio/" data-folder="portfolio" data-title="portfolio" data-lock="portfolio/portfolio.lock.json" data-karol="Ola’s portfolio. it’s locked now. ask her nicely.">
-        <span class="icon__shortcut" aria-hidden="true">✳<span class="icon__lock"></span></span>
-        <span class="icon__label">portfolio</span>
-      </button>
-      <a class="icon icon--shortcut" href="https://urodziny.cotoaleksandra.com" target="_blank" rel="noopener" data-karol="birthday! there will be cake. I’m told I get a small piece.">
-        <span class="icon__shortcut icon__shortcut--cake" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges"><rect x="15" y="3" width="2" height="3" fill="#ffd84a"/><rect x="14" y="4" width="4" height="2" fill="#ff8a00" opacity=".6"/><rect x="15" y="6" width="2" height="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="5" y="11" width="22" height="6" fill="#ff9ecf" stroke="#000"/><path d="M5 15h3v2h3v-2h3v2h3v-2h3v2h3v-2h4" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="3" y="17" width="26" height="9" fill="#a0522d" stroke="#000"/><rect x="3" y="20" width="26" height="2" fill="#fff"/><rect x="9" y="13" width="2" height="2" fill="#e00000"/><rect x="21" y="13" width="2" height="2" fill="#e00000"/><rect x="1" y="26" width="30" height="3" fill="#c0c0c0" stroke="#000"/></svg></span>
-        <span class="icon__label">birthday</span>
-      </a>
-    </nav>
-
-    <!-- Karol, the assistant (desktop.js moves him and gives him his lines) -->
-    <div class="karol" id="karol" aria-live="polite">
-      <p class="karol__bubble" id="karolSays">hi! I’m Karol. pick a folder. locked ones need a password.</p>
-      <button class="karol__dog" id="karolDog" aria-label="Karol, the dog. Click to say hi."></button>
-    </div>
-
-    <!-- read me -->
-    <section class="window" id="welcome" data-window aria-label="read me.txt">
-      <div class="title-bar">
-        <div class="title-bar-text">read me.txt</div>
-        <div class="title-bar-controls"><button data-close aria-label="Close"></button></div>
-      </div>
-      <div class="window-body">
-        <p class="welcome__hi">Ola’s desktop.</p>
-        <p class="welcome__what">A playground next to <a href="portfolio/" data-portfolio-link>my portfolio</a> (locked, ask me for the password): prototypes, experiments and silly things.<br>
-          Folders with a padlock are private. If I sent you here, open your folder and type the password I gave you.</p>
-      </div>
-    </section>
-
-    <!-- The password dialog, shared by every locked folder -->
-    <section class="window dialog" id="pw" role="dialog" aria-modal="true" aria-labelledby="pwTitle" hidden>
-      <div class="title-bar">
-        <div class="title-bar-text" id="pwTitle">Enter Password</div>
-        <div class="title-bar-controls"><button data-cancel aria-label="Close"></button></div>
-      </div>
-      <form class="window-body dialog__body" id="pwForm" autocomplete="off">
-        <div class="dialog__row">
-          <svg class="dialog__key" viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="16" r="6" fill="#ffd84a" stroke="#000" stroke-width="1.5"/><circle cx="8.5" cy="16" r="1.8" fill="#000"/><path d="M16 16h13v4h-3v-2h-2v3h-3v-3h-5z" fill="#ffd84a" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <main>
+      <!-- The main page: one photo and a hello. -->
+      <section id="home" class="is-on" tabindex="-1" aria-label="Aleksandra (Ola) Grotkowska">
+        <div class="hello">
+          <img class="main-photo" src="work/ola/aleksandra-ola-grotkowska-with-dog.jpg" alt="Aleksandra (Ola) Grotkowska, digital designer in Warsaw, standing by a window with her dog Karol in her arms" width="1333" height="2000">
           <div>
-            <p>Type the password for <b id="pwName">this folder</b>.</p>
-            <div class="field-row">
-              <label for="pwInput">Password:</label>
-              <input id="pwInput" type="password" required>
-            </div>
-            <p class="dialog__error" id="pwError" role="alert"></p>
+            <p class="big">Hi, I’m Aleksandra (Ola) Grotkowska, a designer and art director based in Warsaw.</p>
+            <p class="big">My work covers digital design, UI/UX, visual identity, creative concepts and direction: websites, interactive invitations, campaigns and short films.</p>
+            <p class="big">I work with small brands, galleries and magazines, from the first concept to the finished piece.</p>
           </div>
         </div>
-        <div class="dialog__buttons">
-          <button type="submit" id="pwOk">OK</button>
-          <button type="button" data-cancel>Cancel</button>
+      </section>
+
+      <!-- Previous work: tiles that open a pop-up. To add a project, copy one <li>;
+           .tile__about is what the pop-up says. Without JavaScript they are plain links. -->
+      <section id="work" tabindex="-1" aria-labelledby="h-work">
+        <h2 class="sr" id="h-work">Previous work</h2>
+        <ul class="projects">
+          <li class="tile" style="--c: 1 / 5; --cs: 1 / 10">
+            <a class="tile__open" href="https://tarocik.com" target="_blank" rel="noopener">
+              <img src="work/projects/tarocik-tarot-card-ola-grotkowska.svg" alt="Tarot card with an old woodcut and the name Tarocik, from the tarot website designed by Aleksandra (Ola) Grotkowska" width="800" height="1280" loading="lazy" data-shot="work/tarocik.jpg">
+              <h3 class="sr">Tarocik</h3>
+            </a>
+            <div class="tile__about">
+              <p>Own project. Tarot website in Polish and English: concept, design and build.</p>
+              <p><a href="https://tarocik.com" target="_blank" rel="noopener">Visit tarocik.com</a></p>
+            </div>
+          </li>
+          <li class="tile" style="--c: 6 / 9; --cs: 6 / 13; --y: 18%">
+            <a class="tile__open" href="https://aniomalie.com" target="_blank" rel="noopener">
+              <img src="work/projects/aniomalie-logo-ola-grotkowska.svg" alt="aniomalie logo: a hand-drawn framed picture hanging from a nail" width="800" height="800" loading="lazy" data-shot="work/projects/aniomalie-website-ola-grotkowska.jpg">
+              <h3 class="sr">aniomalie</h3>
+            </a>
+            <div class="tile__about">
+              <p>Portfolio website for a polymer clay artist.</p>
+              <p><a href="https://aniomalie.com" target="_blank" rel="noopener">Visit aniomalie.com</a></p>
+            </div>
+          </li>
+          <li class="tile" style="--c: 8 / 13; --cs: 2 / 12; --y: 86%">
+            <a class="tile__open" href="https://artsaw.art" target="_blank" rel="noopener">
+              <img src="work/projects/artsaw-logo-ola-grotkowska.svg" alt="artsaw logo, black on lime green" width="800" height="500" loading="lazy" data-shot="work/projects/artsaw-website-ola-grotkowska.jpg">
+              <h3 class="sr">artsaw</h3>
+            </a>
+            <div class="tile__about">
+              <p>Launch website for an art project in Warsaw.</p>
+              <p><a href="https://artsaw.art" target="_blank" rel="noopener">Visit artsaw.art</a></p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Sketchbooks, hidden until the pages are in. Pages go in work/sketchbooks/
+           as <img> tags inside .pages; then uncomment this and the link in .cats.
+      <section id="sketchbooks" tabindex="-1" aria-labelledby="h-sketchbooks">
+        <h2 class="sr" id="h-sketchbooks">Sketchbooks</h2>
+        <div class="pages"></div>
+      </section>
+      -->
+
+      <section id="contact" tabindex="-1" aria-labelledby="h-contact">
+        <h2 class="sr" id="h-contact">Contact</h2>
+        <div class="hello">
+          <img class="main-photo" src="work/ola/aleksandra-ola-grotkowska.jpg" alt="Portrait of Aleksandra (Ola) Grotkowska looking at the camera, sitting at a wooden table with her dog Karol" width="1333" height="2000">
+          <div>
+            <p class="big"><a href="mailto:cotoaleksandra@gmail.com">cotoaleksandra@gmail.com</a></p>
+            <p class="big"><a href="https://www.instagram.com/cotoaleksandra" target="_blank" rel="me noopener">Instagram</a></p>
+          </div>
         </div>
-      </form>
-    </section>
+      </section>
+    </main>
+  </div>
 
-  </main>
+  <dialog class="pop" id="pop" aria-labelledby="popTitle">
+    <div class="pop__bar"><h2 id="popTitle"></h2><button class="pop__close" type="button">close</button></div>
+    <img id="popImg" alt="">
+    <div class="pop__text" id="popText"></div>
+  </dialog>
 
-  <!-- Start menu -->
-  <nav class="window start-menu" id="startMenu" aria-label="Start menu" hidden>
-    <div class="start-menu__side" aria-hidden="true">coto<b>aleksandra</b></div>
-    <ul class="start-menu__items">
-      <li><button data-open="welcome">read me</button></li>
-      <li><button data-portfolio-link>portfolio</button></li>
-      <li class="start-menu__sep" role="separator"></li>
-      <li><a href="https://www.instagram.com/cotoaleksandra" target="_blank" rel="me noopener">Instagram</a></li>
-      <li><a href="mailto:cotoaleksandra@gmail.com">contact Ola</a></li>
-    </ul>
-  </nav>
+  <footer class="foot"><a href="desktop/">desktop</a></footer>
 
-  <!-- Taskbar -->
-  <footer class="taskbar">
-    <h1 class="start"><button class="start__button" id="startButton" aria-expanded="false" aria-controls="startMenu"><span aria-hidden="true">✳</span> coto<em>aleksandra</em></button></h1>
-    <div class="taskbar__windows" id="taskWindows" aria-label="Open windows"></div>
-    <div class="taskbar__tray"><time class="taskbar__clock" id="clock"></time></div>
-  </footer>
+  <script>
+    // Show the category in the address (#sketchbooks). Anything else shows the main photo.
+    const sections = [...document.querySelectorAll('main > section')];
+    function show(focus) {
+      const on = sections.find((s) => s.id === location.hash.slice(1)) || sections[0];
+      sections.forEach((s) => s.classList.toggle('is-on', s === on));
+      document.querySelectorAll('.cats a').forEach((a) => {
+        if (a.hash === '#' + on.id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      if (focus) on.focus({ preventScroll: true });
+      scrollTo(0, 0);
+    }
+    // Work tiles open a pop-up (cmd/ctrl-click still opens the site itself).
+    const pop = document.getElementById('pop');
+    document.querySelectorAll('.tile__open').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || !pop.showModal) return;
+      e.preventDefault();
+      const img = a.querySelector('img');
+      const big = document.getElementById('popImg');
+      big.src = img.dataset.shot; big.alt = `The ${a.querySelector('h3').textContent} website`;
+      document.getElementById('popTitle').textContent = a.querySelector('h3').textContent;
+      document.getElementById('popText').innerHTML = a.parentElement.querySelector('.tile__about').innerHTML;
+      pop.showModal();
+      pop.scrollTop = 0;
+    }));
+    pop.querySelector('.pop__close').addEventListener('click', () => pop.close());
+    pop.addEventListener('click', (e) => { if (e.target === pop) pop.close(); });
 
-  <script type="module" src="desktop/desktop.js?v=5"></script>
+    addEventListener('hashchange', () => { if (pop.open) pop.close(); show(true); });
+    show(false);
+    addEventListener('load', () => scrollTo(0, 0), { once: true });
+  </script>
 </body>
 </html>

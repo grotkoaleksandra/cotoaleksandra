@@ -5,14 +5,14 @@
 #   tools/lock-portfolio.sh '<password>'
 #
 # Source:  _src/portfolio/index.html   (gitignored, never published; paths are
-#          relative to /portfolio/, so images are ../work/…, styles ../folio.css)
-# Output:  portfolio/portfolio.lock.json (commit and push this)
+#          relative to /portfolio-old/, so images are ../work/…, styles ../folio.css)
+# Output:  portfolio-old/portfolio.lock.json (commit and push this)
 # The password is in docs/CREDENTIALS.md. A new password works as soon as the
 # new lock file is live; visitors already unlocked are asked again.
 set -e
 cd "$(dirname "$0")/.."
 SRC=_src/portfolio/index.html
-OUT=portfolio/portfolio.lock.json
+OUT=portfolio-old/portfolio.lock.json
 [ -f "$SRC" ] || { echo "missing $SRC (the plaintext portfolio lives only on Ola's computer)"; exit 1; }
 PASS="$1"
 if [ -z "$PASS" ]; then

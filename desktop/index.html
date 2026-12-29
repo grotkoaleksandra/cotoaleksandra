@@ -2,13 +2,128 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex">
-  <title>cotoaleksandra — desktop</title>
-  <!-- The desktop moved to the home page. Old links (/desktop/#sari) still
-       work: the hash comes along. -->
-  <link rel="canonical" href="https://cotoaleksandra.com/">
-  <script>location.replace('../' + location.hash);</script>
-  <noscript><meta http-equiv="refresh" content="0; url=../"></noscript>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ola’s desktop · cotoaleksandra</title>
+  <meta name="description" content="Ola’s desktop: a Windows 98 playground with prototypes, experiments and her dog Karol.">
+  <link rel="canonical" href="https://cotoaleksandra.com/desktop/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="cotoaleksandra">
+  <meta property="og:title" content="Ola’s desktop · cotoaleksandra">
+  <meta property="og:description" content="A Windows 98 playground with prototypes, experiments and her dog Karol.">
+  <meta property="og:url" content="https://cotoaleksandra.com/desktop/">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/98.css@0.1.21/dist/98.css">
+  <link rel="stylesheet" href="desktop.css?v=5">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.8em' x='10' font-size='80'>✳</text></svg>">
 </head>
-<body><p><a href="../">The desktop is on the home page now →</a></p></body>
+<body>
+
+  <main class="desk" id="desk">
+
+    <!-- Desktop icons. Folders: data-src = an open folder's page;
+         data-lock = a locked folder's encrypted page (see desktop/tools/lock.mjs).
+         Paths are relative to /desktop/; the folders live in f/. -->
+    <nav class="icons" aria-label="Desktop">
+      <button class="icon" data-open="welcome" data-karol="start here: what this desktop is.">
+        <span class="icon__file" data-ext="txt"></span>
+        <span class="icon__label">read me.txt</span>
+      </button>
+      <button class="icon" data-folder="karol" data-title="Karol" data-src="f/karol/" data-karol="my folder! it’s mostly pictures of me.">
+        <span class="icon__folder"></span>
+        <span class="icon__label">Karol</span>
+      </button>
+      <button class="icon" data-folder="demo" data-title="demo" data-lock="f/demo.lock.json" data-karol="this one’s locked. ask Ola for the password.">
+        <span class="icon__folder"><span class="icon__lock" aria-hidden="true"></span></span>
+        <span class="icon__label">demo</span>
+      </button>
+      <button class="icon" data-folder="sari" data-title="sari" data-lock="f/sari.lock.json" data-karol="sari’s folder. locked. she knows the password.">
+        <span class="icon__folder"><span class="icon__lock" aria-hidden="true"></span></span>
+        <span class="icon__label">sari</span>
+      </button>
+      <button class="icon" data-folder="to-buy" data-title="to buy" data-lock="f/to-buy.lock.json" data-karol="Ola’s shopping list. locked, so I can’t add treats.">
+        <span class="icon__folder"><span class="icon__lock" aria-hidden="true"></span></span>
+        <span class="icon__label">to buy</span>
+      </button>
+      <button class="icon" data-folder="poker" data-title="poker school" data-src="f/poker/" data-karol="poker school! I can’t hold the cards, but I’ll watch.">
+        <span class="icon__folder"></span>
+        <span class="icon__label">poker</span>
+      </button>
+      <!-- Shortcuts. DB folders from /admin/ are added before the first one. -->
+      <button class="icon icon--shortcut" data-portfolio="../portfolio-old/" data-folder="portfolio" data-title="portfolio" data-lock="../portfolio-old/portfolio.lock.json" data-karol="Ola’s portfolio. it’s locked now. ask her nicely.">
+        <span class="icon__shortcut" aria-hidden="true">✳<span class="icon__lock"></span></span>
+        <span class="icon__label">portfolio</span>
+      </button>
+      <a class="icon icon--shortcut" href="https://urodziny.cotoaleksandra.com" target="_blank" rel="noopener" data-karol="birthday! there will be cake. I’m told I get a small piece.">
+        <span class="icon__shortcut icon__shortcut--cake" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges"><rect x="15" y="3" width="2" height="3" fill="#ffd84a"/><rect x="14" y="4" width="4" height="2" fill="#ff8a00" opacity=".6"/><rect x="15" y="6" width="2" height="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="5" y="11" width="22" height="6" fill="#ff9ecf" stroke="#000"/><path d="M5 15h3v2h3v-2h3v2h3v-2h3v2h3v-2h4" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="3" y="17" width="26" height="9" fill="#a0522d" stroke="#000"/><rect x="3" y="20" width="26" height="2" fill="#fff"/><rect x="9" y="13" width="2" height="2" fill="#e00000"/><rect x="21" y="13" width="2" height="2" fill="#e00000"/><rect x="1" y="26" width="30" height="3" fill="#c0c0c0" stroke="#000"/></svg></span>
+        <span class="icon__label">birthday</span>
+      </a>
+    </nav>
+
+    <!-- Karol, the assistant (desktop.js moves him and gives him his lines) -->
+    <div class="karol" id="karol" aria-live="polite">
+      <p class="karol__bubble" id="karolSays">hi! I’m Karol. pick a folder. locked ones need a password.</p>
+      <button class="karol__dog" id="karolDog" aria-label="Karol, the dog. Click to say hi."></button>
+    </div>
+
+    <!-- read me -->
+    <section class="window" id="welcome" data-window aria-label="read me.txt">
+      <div class="title-bar">
+        <div class="title-bar-text">read me.txt</div>
+        <div class="title-bar-controls"><button data-close aria-label="Close"></button></div>
+      </div>
+      <div class="window-body">
+        <p class="welcome__hi">Ola’s desktop.</p>
+        <p class="welcome__what">A playground next to <a href="../portfolio-old/" data-portfolio-link>my portfolio</a> (locked, ask me for the password): prototypes, experiments and silly things.<br>
+          Folders with a padlock are private. If I sent you here, open your folder and type the password I gave you.</p>
+      </div>
+    </section>
+
+    <!-- The password dialog, shared by every locked folder -->
+    <section class="window dialog" id="pw" role="dialog" aria-modal="true" aria-labelledby="pwTitle" hidden>
+      <div class="title-bar">
+        <div class="title-bar-text" id="pwTitle">Enter Password</div>
+        <div class="title-bar-controls"><button data-cancel aria-label="Close"></button></div>
+      </div>
+      <form class="window-body dialog__body" id="pwForm" autocomplete="off">
+        <div class="dialog__row">
+          <svg class="dialog__key" viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="16" r="6" fill="#ffd84a" stroke="#000" stroke-width="1.5"/><circle cx="8.5" cy="16" r="1.8" fill="#000"/><path d="M16 16h13v4h-3v-2h-2v3h-3v-3h-5z" fill="#ffd84a" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <div>
+            <p>Type the password for <b id="pwName">this folder</b>.</p>
+            <div class="field-row">
+              <label for="pwInput">Password:</label>
+              <input id="pwInput" type="password" required>
+            </div>
+            <p class="dialog__error" id="pwError" role="alert"></p>
+          </div>
+        </div>
+        <div class="dialog__buttons">
+          <button type="submit" id="pwOk">OK</button>
+          <button type="button" data-cancel>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Start menu -->
+  <nav class="window start-menu" id="startMenu" aria-label="Start menu" hidden>
+    <div class="start-menu__side" aria-hidden="true">coto<b>aleksandra</b></div>
+    <ul class="start-menu__items">
+      <li><button data-open="welcome">read me</button></li>
+      <li><button data-portfolio-link>portfolio</button></li>
+      <li><a href="../">cotoaleksandra.com</a></li>
+      <li class="start-menu__sep" role="separator"></li>
+      <li><a href="https://www.instagram.com/cotoaleksandra" target="_blank" rel="me noopener">Instagram</a></li>
+      <li><a href="mailto:cotoaleksandra@gmail.com">contact Ola</a></li>
+    </ul>
+  </nav>
+
+  <!-- Taskbar -->
+  <footer class="taskbar">
+    <h1 class="start"><button class="start__button" id="startButton" aria-expanded="false" aria-controls="startMenu"><span aria-hidden="true">✳</span> coto<em>aleksandra</em></button></h1>
+    <div class="taskbar__windows" id="taskWindows" aria-label="Open windows"></div>
+    <div class="taskbar__tray"><time class="taskbar__clock" id="clock"></time></div>
+  </footer>
+
+  <script type="module" src="desktop.js?v=5"></script>
+</body>
 </html>

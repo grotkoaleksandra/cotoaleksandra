@@ -1,7 +1,8 @@
 # cotoaleksandra.com
 
-Aleksandra's site. The home page is a Windows 98 desktop; her portfolio sits
-behind a password at /portfolio/. Static HTML/CSS/JS on GitHub Pages,
+Aleksandra's site. The home page is a plain page about her and her
+work; a Windows 98 desktop lives at /desktop/, and an older, password-locked
+portfolio at /portfolio-old/. Static HTML/CSS/JS on GitHub Pages,
 with Supabase behind it for the contact form, the work list and the private
 back room. There is no server.
 
@@ -37,18 +38,17 @@ something broken. Keep it that way.
 ## Layout
 
 ```
-index.html            the home page: the Windows 98 desktop (markup here; its CSS/JS and
-                      folders live in desktop/). Holds the site's SEO: title, OG, JSON-LD
-portfolio/            the portfolio, LOCKED: index.html asks for the password and decrypts
-                      portfolio.lock.json in the browser (see "The portfolio" below)
+index.html            the home page (self-contained). Holds the site's SEO: title, OG, JSON-LD
+portfolio/            redirects to /
+portfolio-old/        the old portfolio, LOCKED: index.html asks for the password and decrypts
+                      portfolio.lock.json in the browser (see "The old portfolio" below)
 _src/portfolio/       its plaintext source (gitignored, only on Ola's computer)
 tools/lock-portfolio.sh  re-encrypts the portfolio after editing
 folio.css             the portfolio's look — Inter Tight (heavy) + Monsieur La Doulaise (script)
 karol.svg             dot-drawn Karol with a CSS-animated wagging tail
 logos/, work/         client logos and project images
 desktop.*, win98.css, home.* — earlier designs; no longer loaded
-desktop/              the desktop's CSS/JS, folders (desktop/f/) and lock tool; /desktop/
-                      itself just redirects to / (keeping #folder links working)
+desktop/              the Windows 98 desktop: page, CSS/JS, folders (desktop/f/) and lock tool
 styles.css            the original design
 shared/config.js      Supabase URL + public anon key (no dependencies; desktop.js reads it)
 shared/supabase.js    the one client — import it, never build another
@@ -73,51 +73,50 @@ supabase/functions/   edge functions (contact-form, newsletter-signup, keepalive
 - Paths are relative, because the site is served from the root of
   cotoaleksandra.com and from the `/cotoaleksandra/` subpath on github.io.
 
-## The portfolio (cotoaleksandra.com/portfolio/, public since the 2026-12-29 rewrite)
+## The home page (cotoaleksandra.com, since 2026-12-29)
 
-`portfolio/index.html` is a plain, public page: a side column of categories, one
-section shown at a time. Edit it directly. To add a category, add a link in
-`.cats` and a `<section>` with the same id.
+`index.html` is a plain, public page: a side column of categories, one section
+shown at a time, and a "desktop" button in the footer. Edit it directly. To add
+a category, add a link in `.cats` and a `<section>` with the same id, and add
+the id to the `here` list in the head script: any other `/#name` is taken for
+an old desktop folder link and sent to `/desktop/#name`.
+`/portfolio/` just redirects here.
 
-The earlier locked portfolio is kept whole in `portfolio-old/` (source:
-`_src/portfolio-old/`). `portfolio/portfolio.lock.json` stays because the desktop's
-portfolio icon still checks the password against it.
+## The old portfolio (password-locked, /portfolio-old/)
 
-## The old portfolio (password-locked, described as it was at /portfolio/)
-
-The page is encrypted; only `portfolio/portfolio.lock.json` is published. To edit:
+The page is encrypted; only `portfolio-old/portfolio.lock.json` is published. To edit:
 
 1. Edit `_src/portfolio/index.html` (gitignored plaintext; paths are relative to
-   /portfolio/, so `../work/…`, `../folio.css`, `../shared/page.js`).
-   Preview it decrypted by locking and opening `http://localhost:8000/portfolio/`.
+   /portfolio-old/, so `../work/…`, `../folio.css`, `../shared/page.js`).
+   Preview it decrypted by locking and opening `http://localhost:8000/portfolio-old/`.
 2. `tools/lock-portfolio.sh` (asks for the password; it's in `docs/CREDENTIALS.md`).
-3. Commit and push `portfolio/portfolio.lock.json`. Never commit `_src/`.
+3. Commit and push `portfolio-old/portfolio.lock.json`. Never commit `_src/`.
 
 `_src/` exists only on Ola's computer: back it up, or the portfolio can only be
 recovered by decrypting the lock file with the password. The portfolio page
 is noindex; images in `work/` are plain files (not encrypted) but are not
 listed anywhere public. The desktop's portfolio icon checks the password in
-the desktop dialog, stores it in sessionStorage and goes to /portfolio/.
-Old links to the home page's sections (`/#about`, `/#contact`…) ask for the
+the desktop dialog, stores it in sessionStorage and goes to /portfolio-old/.
+Old links to the home page's sections (`/desktop/#about`…) ask for the
 password and land on that section. To change the password, re-run the script
 with the new one and update `docs/CREDENTIALS.md`.
 
-## Desktop folders (the home page, cotoaleksandra.com)
+## Desktop folders (cotoaleksandra.com/desktop/)
 
-A playground and client-prototype drop. Each folder is an icon in the root
-`index.html` (paths there are relative to the site root):
+A playground and client-prototype drop. Each folder is an icon in
+`desktop/index.html` (paths there are relative to /desktop/):
 
 - **Open folder:** put a site in `desktop/f/<name>/index.html`, add
-  `<button class="icon" data-folder="<name>" data-title="…" data-src="desktop/f/<name>/" data-karol="…">`.
+  `<button class="icon" data-folder="<name>" data-title="…" data-src="f/<name>/" data-karol="…">`.
 - **Locked folder:** write the page as ONE self-contained HTML file in
   `desktop/_src/<name>/index.html` (gitignored, never published), then
   `node desktop/tools/lock.mjs desktop/_src/<name>/index.html desktop/f/<name>.lock.json '<password>'`
-  and add an icon with `data-lock="desktop/f/<name>.lock.json"` (+ `.icon__lock` badge).
+  and add an icon with `data-lock="f/<name>.lock.json"` (+ `.icon__lock` badge).
   Record the password in `docs/CREDENTIALS.md`. To change a password, re-run lock.mjs.
 - Locked pages are AES-GCM encrypted (PBKDF2, 310k rounds) and decrypted in the
   browser; they run in a sandboxed iframe. Fine for prototypes, not for secrets;
   use real passwords.
-- Direct link to a folder: `cotoaleksandra.com/#<name>` (old `/desktop/#<name>` links redirect).
+- Direct link to a folder: `cotoaleksandra.com/desktop/#<name>` (old `/#<name>` links redirect).
 - **Shortcuts** (`.icon--shortcut`, e.g. "birthday" → urodziny.cotoaleksandra.com)
   stay last; folders from /admin/ are inserted before the first one.
 

@@ -91,7 +91,7 @@ Only cotoaleksandra is active; uczta and burn-yer-boats were paused on
 ## Admin: desktop folders (added 2026-11-15)
 
 `/admin/` is a private Windows-98-style page (noindex) where Ola makes folders
-for the desktop (the home page; `/desktop/` redirects there). Changes show up on the desktop at once; no deploy needed.
+for the desktop (`/desktop/`). Changes show up on the desktop at once; no deploy needed.
 
 **Logging in.** Email link or code (Supabase Auth, passwordless). Sign-ups are
 **off**, so only accounts that already exist can ask for a code, and only

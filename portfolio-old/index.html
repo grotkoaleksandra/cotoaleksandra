@@ -46,7 +46,7 @@
       </form>
     </section>
   </main>
-  <noscript><p style="color:#fff;padding:16px">This page needs JavaScript. <a style="color:#fff" href="../">Back to the desktop</a>.</p></noscript>
+  <noscript><p style="color:#fff;padding:16px">This page needs JavaScript. <a style="color:#fff" href="../desktop/">Back to the desktop</a>.</p></noscript>
 
   <script type="module">
     import { decrypt, fetchLock, portfolioPassword } from '../shared/unlock.js?v=1';
@@ -104,7 +104,7 @@
         ok.disabled = false;
       }
     });
-    pw.querySelectorAll('[data-cancel]').forEach((b) => b.addEventListener('click', () => { location.href = '../'; }));
+    pw.querySelectorAll('[data-cancel]').forEach((b) => b.addEventListener('click', () => { location.href = '../desktop/'; }));
   </script>
 </body>
 </html>

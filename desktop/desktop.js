@@ -2,11 +2,11 @@
 // A Windows 98 desktop. Each folder opens a small site in a window; locked
 // folders hold an encrypted page (tools/lock.mjs) that only opens with its
 // password, decrypted right here in the browser. Links like
-// cotoaleksandra.com/#demo open that folder straight away. The desktop is
-// the home page (index.html at the site root); /desktop/ redirects there.
+// cotoaleksandra.com/desktop/#demo open that folder straight away. Old links
+// without /desktop/ (cotoaleksandra.com/#demo) are sent here by the home page.
 //
 // The portfolio icon is special: it checks the password here, remembers it
-// for the session (shared/unlock.js) and goes to /portfolio/, which decrypts
+// for the session (shared/unlock.js) and goes to /portfolio-old/, which decrypts
 // and shows the real page.
 //
 // Folders made in /admin/ live in Supabase and are added after the hardcoded
@@ -237,7 +237,7 @@ function askPassword(icon) {
 function closePassword() { pw.hidden = true; asking = null; }
 pw.querySelectorAll('[data-cancel]').forEach((b) => b.addEventListener('click', closePassword));
 
-// ---- the portfolio: locked, opens full page at /portfolio/ ----
+// ---- the portfolio: locked, opens full page at /portfolio-old/ ----
 // `section` = an old home-page anchor (#about, #contact…) to land on.
 let portfolioSection = '';
 function goToPortfolio(icon) {
