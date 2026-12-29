@@ -73,7 +73,17 @@ supabase/functions/   edge functions (contact-form, newsletter-signup, keepalive
 - Paths are relative, because the site is served from the root of
   cotoaleksandra.com and from the `/cotoaleksandra/` subpath on github.io.
 
-## The portfolio (cotoaleksandra.com/portfolio/, password-locked)
+## The portfolio (cotoaleksandra.com/portfolio/, public since the 2026-12-29 rewrite)
+
+`portfolio/index.html` is a plain, public page: a side column of categories, one
+section shown at a time. Edit it directly. To add a category, add a link in
+`.cats` and a `<section>` with the same id.
+
+The earlier locked portfolio is kept whole in `portfolio-old/` (source:
+`_src/portfolio-old/`). `portfolio/portfolio.lock.json` stays because the desktop's
+portfolio icon still checks the password against it.
+
+## The old portfolio (password-locked, described as it was at /portfolio/)
 
 The page is encrypted; only `portfolio/portfolio.lock.json` is published. To edit:
 

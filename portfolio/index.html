@@ -3,108 +3,175 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Ola's portfolio, locked. The page itself is portfolio.lock.json (AES-GCM),
-       decrypted here in the browser with the password. Source: _src/portfolio/
-       (gitignored); re-lock with tools/lock-portfolio.sh. -->
-  <meta name="robots" content="noindex, nofollow">
-  <title>portfolio · cotoaleksandra</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/98.css@0.1.21/dist/98.css">
-  <link rel="stylesheet" href="../desktop/desktop.css?v=4">
+  <!-- A basic public page about Ola, until the real portfolio is ready.
+       A column of categories, one shown at a time. To add one: a link in .cats
+       + a <section> with the same id. The earlier locked portfolio: /portfolio-old/. -->
+  <title>Aleksandra (Ola) Grotkowska · cotoaleksandra</title>
+  <meta name="description" content="Aleksandra (Ola) Grotkowska, aka cotoaleksandra: digital designer, web designer, video editor and art director based in Warsaw.">
+  <link rel="canonical" href="https://cotoaleksandra.com/portfolio/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Aleksandra (Ola) Grotkowska">
+  <meta property="og:description" content="Digital designer, web designer, video editor and art director based in Warsaw.">
+  <meta property="og:url" content="https://cotoaleksandra.com/portfolio/">
+  <meta property="og:image" content="https://cotoaleksandra.com/work/ola/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aleksandra (Ola) Grotkowska by a window with her dog Karol">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://cotoaleksandra.com/portfolio/",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://cotoaleksandra.com/#person",
+      "name": "Aleksandra Grotkowska",
+      "alternateName": ["Ola Grotkowska", "cotoaleksandra"],
+      "url": "https://cotoaleksandra.com/",
+      "image": [
+        "https://cotoaleksandra.com/work/ola/aleksandra-ola-grotkowska-with-dog.jpg",
+        "https://cotoaleksandra.com/work/ola/aleksandra-ola-grotkowska.jpg"
+      ]
+    }
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.8em' x='10' font-size='80'>✳</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    .desk { inset: 0; }
-    .lockpage__wait { position: absolute; left: 50%; top: 32%; transform: translate(-50%, -50%); color: #fff; }
-    html.is-opening #pw { display: none; }
-    html:not(.is-opening) .lockpage__wait { display: none; }
+    :root { --bg: #e9e8e4; --fg: #2a2926; --mute: #6a6863; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--fg); font: 400 18px/1.5 "Inter Tight", "Helvetica Neue", Arial, sans-serif; }
+    a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 48px; padding: 32px; }
+    .side { position: sticky; top: 32px; align-self: start; }
+    .name { font-size: 18px; font-weight: 500; line-height: 1.3; margin-bottom: 32px; }
+    .cats a { display: inline-block; padding: 4px 0; color: var(--mute); text-decoration: none; }
+    .cats a:hover { color: var(--fg); }
+    .cats a[aria-current] { color: var(--fg); text-decoration: underline; }
+    section:focus { outline: none; }
+    .js section:not(.is-on) { display: none; }
+    html:not(.js) section { margin-bottom: 72px; }
+    .big { max-width: 21em; font-size: clamp(24px, 2.3vw, 34px); font-weight: 500; line-height: 1.22; letter-spacing: -.02em; text-wrap: pretty; }
+    .big + .big { margin-top: .8em; }
+    .name a { text-decoration: none; }
+    .hello { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: end; }
+    .main-photo { height: calc(100vh - 64px); min-height: 480px; width: auto; max-width: 44vw; object-fit: cover; }
+    .projects { display: grid; gap: 56px; max-width: 860px; }
+    .projects img { width: 100%; }
+    .projects h3 { margin-top: 14px; font-size: 24px; font-weight: 500; line-height: 1.25; letter-spacing: -.02em; }
+    .pages { columns: 2; column-gap: 16px; max-width: 1100px; }
+    .pages img { width: 100%; margin-bottom: 16px; break-inside: avoid; }
+    /* Narrow windows keep the column on the left; only phones move it to the top. */
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 130px minmax(0, 1fr); gap: 24px; padding: 24px; }
+      .side { top: 24px; }
+      .hello { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .main-photo { width: 100%; height: auto; min-height: 0; max-width: 520px; }
+    }
+    @media (max-width: 480px) {
+      .layout { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+      .side { position: static; }
+      .name { margin-bottom: 8px; }
+      .cats { display: flex; flex-wrap: wrap; gap: 0 22px; }
+      .pages { columns: 1; }
+      .cats a { padding: 9px 0; }
+    }
   </style>
-  <script>try { if (sessionStorage.getItem('coto:portfolio')) document.documentElement.classList.add('is-opening'); } catch {}</script>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <main class="desk">
-    <p class="lockpage__wait">Opening…</p>
-    <section class="window dialog is-front" id="pw" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
-      <div class="title-bar">
-        <div class="title-bar-text" id="pwTitle">Enter Password</div>
-        <div class="title-bar-controls"><button data-cancel aria-label="Close"></button></div>
-      </div>
-      <form class="window-body dialog__body" id="pwForm" autocomplete="off">
-        <div class="dialog__row">
-          <svg class="dialog__key" viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="16" r="6" fill="#ffd84a" stroke="#000" stroke-width="1.5"/><circle cx="8.5" cy="16" r="1.8" fill="#000"/><path d="M16 16h13v4h-3v-2h-2v3h-3v-3h-5z" fill="#ffd84a" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg>
+  <div class="layout">
+    <header class="side">
+      <h1 class="name"><a href="#home">Aleksandra (Ola)<br>Grotkowska</a></h1>
+      <nav aria-label="Categories">
+        <ul class="cats">
+          <li><a href="#work">work</a></li>
+          <!-- hidden until the pages are in: <li><a href="#sketchbooks">sketchbooks</a></li> -->
+          <li><a href="#contact">contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- The main page: one photo and a hello. -->
+      <section id="home" class="is-on" tabindex="-1" aria-label="Aleksandra (Ola) Grotkowska">
+        <div class="hello">
+          <img class="main-photo" src="../work/ola/aleksandra-ola-grotkowska-with-dog.jpg" alt="Aleksandra (Ola) Grotkowska, digital designer in Warsaw, standing by a window with her dog Karol in her arms" width="1333" height="2000">
           <div>
-            <p>Type the password for <b>portfolio</b>.</p>
-            <div class="field-row">
-              <label for="pwInput">Password:</label>
-              <input id="pwInput" type="password" required autofocus>
-            </div>
-            <p class="dialog__error" id="pwError" role="alert"></p>
+            <p class="big">Hi, I’m Aleksandra (Ola) Grotkowska, a designer and art director based in Warsaw.</p>
+            <p class="big">My work covers digital design, UI/UX, visual identity, creative concepts and direction: websites, interactive invitations, campaigns and short films.</p>
+            <p class="big">I work with small brands, galleries and magazines, from the first concept to the finished piece.</p>
           </div>
         </div>
-        <div class="dialog__buttons">
-          <button type="submit" id="pwOk">OK</button>
-          <button type="button" data-cancel>Cancel</button>
+      </section>
+
+      <!-- Previous work. To add a project, copy one <li>. -->
+      <section id="work" tabindex="-1" aria-labelledby="h-work">
+        <h2 class="sr" id="h-work">Previous work</h2>
+        <ul class="projects">
+          <li>
+            <a href="https://tarocik.com" target="_blank" rel="noopener"><img src="../work/tarocik.jpg" alt="Home page of Tarocik, a tarot website designed and built by Aleksandra (Ola) Grotkowska" width="1600" height="840" loading="lazy"></a>
+            <h3><a href="https://tarocik.com" target="_blank" rel="noopener">Tarocik</a></h3>
+            <p>Own project. Tarot website in Polish and English: concept, design and build.</p>
+          </li>
+          <li>
+            <a href="https://aniomalie.com" target="_blank" rel="noopener"><img src="../work/projects/aniomalie-website-ola-grotkowska.jpg" alt="Home page of aniomalie, a polymer clay artist’s website made by Aleksandra (Ola) Grotkowska" width="1440" height="756" loading="lazy"></a>
+            <h3><a href="https://aniomalie.com" target="_blank" rel="noopener">aniomalie</a></h3>
+            <p>Portfolio website for a polymer clay artist.</p>
+          </li>
+          <li>
+            <a href="https://artsaw.art" target="_blank" rel="noopener"><img src="../work/projects/artsaw-website-ola-grotkowska.jpg" alt="Lime green home page of artsaw, a website made by Aleksandra (Ola) Grotkowska" width="1440" height="756" loading="lazy"></a>
+            <h3><a href="https://artsaw.art" target="_blank" rel="noopener">artsaw</a></h3>
+            <p>Launch website for an art project in Warsaw.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Sketchbooks, hidden until the pages are in. Pages go in ../work/sketchbooks/
+           as <img> tags inside .pages; then uncomment this and the link in .cats.
+      <section id="sketchbooks" tabindex="-1" aria-labelledby="h-sketchbooks">
+        <h2 class="sr" id="h-sketchbooks">Sketchbooks</h2>
+        <div class="pages"></div>
+      </section>
+      -->
+
+      <section id="contact" tabindex="-1" aria-labelledby="h-contact">
+        <h2 class="sr" id="h-contact">Contact</h2>
+        <div class="hello">
+          <img class="main-photo" src="../work/ola/aleksandra-ola-grotkowska.jpg" alt="Portrait of Aleksandra (Ola) Grotkowska looking at the camera, sitting at a wooden table with her dog Karol" width="1333" height="2000">
+          <div>
+            <p class="big"><a href="mailto:cotoaleksandra@gmail.com">cotoaleksandra@gmail.com</a></p>
+            <p class="big"><a href="https://www.instagram.com/cotoaleksandra" target="_blank" rel="me noopener">Instagram</a></p>
+          </div>
         </div>
-      </form>
-    </section>
-  </main>
-  <noscript><p style="color:#fff;padding:16px">This page needs JavaScript. <a style="color:#fff" href="../">Back to the desktop</a>.</p></noscript>
+      </section>
+    </main>
+  </div>
 
-  <script type="module">
-    import { decrypt, fetchLock, portfolioPassword } from '../shared/unlock.js?v=1';
-
-    const pw = document.getElementById('pw');
-    const form = document.getElementById('pwForm');
-    const input = document.getElementById('pwInput');
-    const error = document.getElementById('pwError');
-    const ok = document.getElementById('pwOk');
-    const lockP = fetchLock('portfolio.lock.json');
-    const loaded = new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })));
-
-    // Swap this page for the decrypted portfolio. document.write runs its
-    // scripts (page.js, the contact form, the newsletter) like a normal load,
-    // and relative links resolve from /portfolio/.
-    function render(html) {
-      const hash = decodeURIComponent(location.hash.slice(1));
-      document.open();
-      document.write(html);
-      document.close();
-      // Land on #contact etc., again once styles and fonts are in and the layout is final.
-      const land = () => document.getElementById(hash)?.scrollIntoView({ behavior: 'instant' });
-      if (hash) {
-        land();
-        addEventListener('load', () => { land(); document.fonts.ready.then(land); }, { once: true });
-      }
+  <script>
+    // Show the category in the address (#sketchbooks). Anything else shows the main photo.
+    const sections = [...document.querySelectorAll('main > section')];
+    function show(focus) {
+      const on = sections.find((s) => s.id === location.hash.slice(1)) || sections[0];
+      sections.forEach((s) => s.classList.toggle('is-on', s === on));
+      document.querySelectorAll('.cats a').forEach((a) => {
+        if (a.hash === '#' + on.id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      if (focus) on.focus({ preventScroll: true });
+      scrollTo(0, 0);
     }
-
-    async function tryOpen(password) {
-      const html = await decrypt(await lockP, password);
-      portfolioPassword.set(password);
-      await loaded;
-      render(html);
-    }
-
-    function ask() {
-      document.documentElement.classList.remove('is-opening');
-      input.focus();
-    }
-
-    const saved = portfolioPassword.get();
-    if (saved) tryOpen(saved).catch(() => { portfolioPassword.clear(); ask(); });
-    else ask();
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      ok.disabled = true;
-      error.textContent = 'Checking…';
-      try {
-        await tryOpen(input.value);
-      } catch {
-        error.textContent = 'Access denied. Wrong password.';
-        input.select();
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { pw.classList.remove('is-shaking'); void pw.offsetWidth; pw.classList.add('is-shaking'); }
-        ok.disabled = false;
-      }
-    });
-    pw.querySelectorAll('[data-cancel]').forEach((b) => b.addEventListener('click', () => { location.href = '../'; }));
+    addEventListener('hashchange', () => show(true));
+    show(false);
+    addEventListener('load', () => scrollTo(0, 0), { once: true });
   </script>
 </body>
 </html>
