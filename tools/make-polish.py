@@ -60,6 +60,9 @@ TEXTS = {
     'Newsletter system for a fashion brand in Warsaw.': 'System newslettera dla warszawskiej marki modowej.',
     'I made both parts: the sign-up form on their website and the emails subscribers get, sent with Resend.': 'Zrobiłam obie części: formularz zapisu na stronie i maile, które dostają subskrybenci, wysyłane przez Resend.',
     '>Visit kissthefrog.com.pl<': '>Zobacz kissthefrog.com.pl<',
+    'Bürn Yer Boats logo with a smiley inside the O': 'Logo Bürn Yer Boats z buźką w literze O',
+    'Website for a video magazine made by its members, designed and built by me.': 'Strona magazynu wideo tworzonego przez jego członków: projekt i wykonanie.',
+    'Members can join, comment and post in the marketplace, and the editors publish everything themselves.': 'Można do niego dołączyć, komentować i dodawać ogłoszenia, a redakcja publikuje wszystko samodzielnie.',
     # creations, contact
     '>Creations</h2>': '>Rękodzieło</h2>',
     'Things I make with my hands.': 'Rzeczy, które robię własnymi rękami.',
@@ -83,7 +86,7 @@ CHANGES = {
 
 # Texts that are the same in both languages
 SAME = {'Aleksandra (Ola)', 'Grotkowska', 'Aleksandra (Ola) Grotkowska', 'Tarocik', 'aniomalie', 'artsaw',
-        'Piękna Gallery', 'Kiss the Frog', 'Uczta', 'fot. Olga Urbanek', 'cotoaleksandra@gmail.com', 'Instagram',
+        'Piękna Gallery', 'Kiss the Frog', 'Uczta', 'Burn Yer Boats', 'fot. Olga Urbanek', 'cotoaleksandra@gmail.com', 'Instagram',
         'work', 'creations', 'contact', 'desktop', 'PL', 'ENG', '/', 'Polski', 'English'}
 
 

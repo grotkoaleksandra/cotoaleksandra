@@ -123,7 +123,7 @@
        logo 8:5, screenshot 40:21, photo 3:2, guide cover 100:123, invite 8:5, black logo 225:128; the Kiss the Frog logo fills what is left) so nothing gets cropped. --a = place on the
        grid (row / column / row end / column end), --as = place on phones and narrow windows.
        For more projects, start a second <ul class="projects"> right under this one. */
-    .projects { display: grid; grid-template-columns: 523fr 102fr 567fr 258fr 102fr 547fr; grid-template-rows: 284fr 283fr 433fr 311fr 332fr; aspect-ratio: 2099 / 1643; max-width: 900px; }
+    .projects { display: grid; grid-template-columns: 523fr 102fr 567fr 258fr 102fr 547fr; grid-template-rows: 284fr 283fr 433fr 311fr 332fr 284fr; aspect-ratio: 2099 / 1927; max-width: 900px; }
     /* Off-white paper in every frame. Logos are printed in black and show their own
        colours on hover; photos and the envelope keep their colours (--f: none).
        --f = what turns a logo to black ink (coloured backgrounds need more brightness,
@@ -168,7 +168,7 @@
     @media (max-width: 900px) {
       .layout { grid-template-columns: 130px minmax(0, 1fr); gap: 24px; padding: 24px; }
       .side { top: 24px; }
-      .projects { grid-template-columns: 1016fr 1000fr; grid-template-rows: 1000fr 625fr 1058fr 667fr 569fr 635fr 560fr; aspect-ratio: 2016 / 5114; max-width: 520px; }
+      .projects { grid-template-columns: 1016fr 1000fr; grid-template-rows: 1000fr 625fr 1058fr 667fr 569fr 560fr 635fr 480fr; aspect-ratio: 2016 / 5594; max-width: 520px; }
       .tile { grid-area: var(--as); }
       .foot { padding: 0 24px 24px; }
       .hello { grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -254,7 +254,7 @@
               <p><a href="https://artsaw.art" target="_blank" rel="noopener">Zobacz artsaw.art</a></p>
             </div>
           </li>
-          <li class="tile" style="--a: 2 / 4 / 3 / 7; --as: 7 / 1 / 8 / 3; --f: grayscale(1) contrast(2.4)">
+          <li class="tile" style="--a: 2 / 4 / 3 / 7; --as: 6 / 1 / 7 / 3; --f: grayscale(1) contrast(2.4)">
             <a class="tile__open" href="https://uczta.cotoaleksandra.com" target="_blank" rel="noopener">
               <img src="/work/projects/uczta-logo-ola-grotkowska.svg" alt="Logo Uczty, czerwone na lnianej bieli" width="1000" height="300" loading="lazy" data-shot="/work/projects/uczta-website-ola-grotkowska.jpg">
               <h3 class="sr">Uczta</h3>
@@ -305,7 +305,7 @@
             </div>
           </li>
           <!-- ?demo=1 keeps the invite from sending real replies: never drop it. -->
-          <li class="tile tile--object" style="--a: 4 / 2 / 6 / 6; --as: 6 / 1 / 7 / 2; --f: none">
+          <li class="tile tile--object" style="--a: 4 / 2 / 6 / 6; --as: 7 / 1 / 8 / 2; --f: none">
             <a class="tile__open" href="https://event.ustamagazyn.pl/xmass-ferment-2026/?demo=1" target="_blank" rel="noopener">
               <img src="/work/projects/virtual-invite-envelope-ola-grotkowska.jpg" alt="Wirtualne zaproszenie: kremowa koperta z czerwoną pieczęcią lakową, projekt: Aleksandra (Ola) Grotkowska" width="1040" height="648" loading="lazy" data-frame="https://event.ustamagazyn.pl/xmass-ferment-2026/?demo=1">
               <h3 class="sr">Wirtualne zaproszenia</h3>
@@ -316,7 +316,7 @@
               <p><a href="https://event.ustamagazyn.pl/xmass-ferment-2026/?demo=1" target="_blank" rel="noopener">Otwórz na pełnym ekranie</a></p>
             </div>
           </li>
-          <li class="tile" style="--a: 5 / 6 / 6 / 7; --as: 6 / 2 / 7 / 3; --f: grayscale(1) brightness(1.9) contrast(1.4)">
+          <li class="tile" style="--a: 5 / 6 / 6 / 7; --as: 7 / 2 / 8 / 3; --f: grayscale(1) brightness(1.9) contrast(1.4)">
             <a class="tile__open" href="https://kissthefrog.com.pl" target="_blank" rel="noopener">
               <img src="/work/projects/kiss-the-frog-logo-ola-grotkowska.svg" alt="Logo Kiss the Frog, czarne na ceglastym tle" width="824" height="500" loading="lazy" data-shot="/work/projects/kiss-the-frog-newsletter-ola-grotkowska.jpg">
               <h3 class="sr">Kiss the Frog</h3>
@@ -325,6 +325,18 @@
               <p>System newslettera dla warszawskiej marki modowej.</p>
               <p>Zrobiłam obie części: formularz zapisu na stronie i maile, które dostają subskrybenci, wysyłane przez Resend.</p>
               <p><a href="https://kissthefrog.com.pl" target="_blank" rel="noopener">Zobacz kissthefrog.com.pl</a></p>
+            </div>
+          </li>
+          <!-- No link for now: the magazine's database is paused, so its site shows an error.
+               When it is running again, link the tile and the pop-up to it. -->
+          <li class="tile" style="--a: 6 / 1 / 7 / 7; --as: 8 / 1 / 9 / 3; --f: grayscale(1) invert(1) contrast(1.3)">
+            <a class="tile__open" href="/work/projects/burn-yer-boats-website-ola-grotkowska.jpg" target="_blank">
+              <img src="/work/projects/burn-yer-boats-logo-ola-grotkowska.svg" alt="Logo Bürn Yer Boats z buźką w literze O" width="1600" height="260" loading="lazy" data-shot="/work/projects/burn-yer-boats-website-ola-grotkowska.jpg">
+              <h3 class="sr">Burn Yer Boats</h3>
+            </a>
+            <div class="tile__about">
+              <p>Strona magazynu wideo tworzonego przez jego członków: projekt i wykonanie.</p>
+              <p>Można do niego dołączyć, komentować i dodawać ogłoszenia, a redakcja publikuje wszystko samodzielnie.</p>
             </div>
           </li>
         </ul>
