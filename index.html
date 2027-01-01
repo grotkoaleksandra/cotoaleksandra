@@ -12,7 +12,7 @@
     // Names of sections here, now or before, stay on this page.
     (function () {
       var h = location.hash.slice(1);
-      var here = ['home', 'work', 'sketchbooks', 'contact', 'about', 'experience', 'tarocik', 'showcase', 'top'];
+      var here = ['home', 'work', 'sketchbooks', 'creations', 'contact', 'about', 'experience', 'tarocik', 'showcase', 'top'];
       if (/^[a-z0-9][a-z0-9-]*$/.test(h) && here.indexOf(h) < 0) location.replace('desktop/#' + h);
     })();
   </script>
@@ -103,6 +103,7 @@
     .cats a { display: inline-block; padding: 4px 0; color: var(--mute); text-decoration: none; }
     .cats a:hover { color: var(--fg); }
     .cats a[aria-current] { color: var(--fg); text-decoration: underline; }
+    section { scroll-margin-top: 240px; } /* links to #work open at the very top */
     section:focus { outline: none; }
     .js section:not(.is-on) { display: none; }
     html:not(.js) section { margin-bottom: 72px; }
@@ -111,20 +112,28 @@
     .name a { text-decoration: none; }
     .hello { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: end; }
     .main-photo { height: calc(100vh - 140px); min-height: 480px; width: auto; max-width: 44vw; object-fit: cover; }
-    /* Work: loose tiles in mixed sizes. --c = columns, --cs = columns on
-       phones, --y = how far it drops. Give a second set of three .tile { grid-row: 2 }. */
-    .projects { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 28px; align-items: start; max-width: 1200px; padding-bottom: 48px; }
-    .tile { grid-column: var(--c); grid-row: 1; margin-top: var(--y, 0); }
-    .tile__open { position: relative; display: block; text-decoration: none; }
-    .tile__open img { width: 100%; transition: opacity .2s; }
+    /* Work: one block of tiles that touch, no gaps. The columns, rows and
+       aspect-ratio are worked out from the picture shapes (card 5:8, square 1:1,
+       logo 8:5, screenshot 40:21, photo 3:2, guide cover 100:123, invite 8:5, black logo 225:128; the Kiss the Frog logo fills what is left) so nothing gets cropped. --a = place on the
+       grid (row / column / row end / column end), --as = place on phones and narrow windows.
+       For more projects, start a second <ul class="projects"> right under this one. */
+    .projects { display: grid; grid-template-columns: 523fr 102fr 567fr 258fr 102fr 547fr; grid-template-rows: 567fr 433fr 311fr 332fr; aspect-ratio: 2099 / 1643; max-width: 900px; }
+    .tile { grid-area: var(--a); min-width: 0; min-height: 0; }
+    .tile__open { position: relative; display: block; height: 100%; text-decoration: none; }
+    .tile__open img { width: 100%; height: 100%; object-fit: cover; transition: opacity .2s; }
     .tile__open:hover img { opacity: .82; }
     .js .tile__about { display: none; }
+    html:not(.js) .projects { display: block; aspect-ratio: auto; }
     .pop { width: min(820px, calc(100vw - 40px)); max-height: calc(100dvh - 40px); margin: auto; padding: 24px; border: 0; background: var(--bg); color: var(--fg); overflow: auto; }
     .pop::backdrop { background: rgb(42 41 38 / .6); }
     .pop__bar { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 16px; }
     .pop__bar h2 { font-size: 26px; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
     .pop__close { padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
     .pop img { width: 100%; aspect-ratio: 40 / 21; object-fit: cover; }
+    .pop img.is-photo { width: auto; max-height: calc(100dvh - 250px); aspect-ratio: auto; object-fit: contain; margin: 0 auto; }
+    .pop iframe { display: block; width: 100%; height: clamp(320px, calc(100dvh - 330px), 600px); border: 1px solid rgb(42 41 38 / .2); }
+    .pop [hidden] { display: none; }
+    .pop__text:empty { display: none; }
     .pop__text { margin-top: 18px; max-width: 34em; }
     .pop__text p + p { margin-top: 12px; }
     .pages { columns: 2; column-gap: 16px; max-width: 1100px; }
@@ -136,6 +145,8 @@
     @media (max-width: 900px) {
       .layout { grid-template-columns: 130px minmax(0, 1fr); gap: 24px; padding: 24px; }
       .side { top: 24px; }
+      .projects { grid-template-columns: 1016fr 1000fr; grid-template-rows: 1000fr 625fr 1058fr 667fr 569fr 635fr; aspect-ratio: 2016 / 4554; max-width: 520px; }
+      .tile { grid-area: var(--as); }
       .foot { padding: 0 24px 24px; }
       .hello { grid-template-columns: minmax(0, 1fr); gap: 24px; }
       .main-photo { width: 100%; height: auto; min-height: 0; max-width: 520px; }
@@ -147,9 +158,8 @@
       .name { margin-bottom: 8px; }
       .cats { display: flex; flex-wrap: wrap; gap: 0 22px; }
       .pages { columns: 1; }
-      .projects { row-gap: 32px; }
-      .tile { grid-column: var(--cs); grid-row: auto; margin-top: 0; }
       .pop { padding: 18px; }
+      .pop iframe { height: clamp(300px, calc(100dvh - 375px), 600px); }
       .cats a { padding: 9px 0; }
     }
   </style>
@@ -163,6 +173,7 @@
         <ul class="cats">
           <li><a href="#work">work</a></li>
           <!-- hidden until the pages are in: <li><a href="#sketchbooks">sketchbooks</a></li> -->
+          <li><a href="#creations">creations</a></li>
           <li><a href="#contact">contact</a></li>
         </ul>
       </nav>
@@ -186,7 +197,7 @@
       <section id="work" tabindex="-1" aria-labelledby="h-work">
         <h2 class="sr" id="h-work">Previous work</h2>
         <ul class="projects">
-          <li class="tile" style="--c: 1 / 5; --cs: 1 / 10">
+          <li class="tile" style="--a: 1 / 1 / 3 / 3; --as: 1 / 1 / 3 / 2">
             <a class="tile__open" href="https://tarocik.com" target="_blank" rel="noopener">
               <img src="work/projects/tarocik-tarot-card-ola-grotkowska.svg" alt="Tarot card with an old woodcut and the name Tarocik, from the tarot website designed by Aleksandra (Ola) Grotkowska" width="800" height="1280" loading="lazy" data-shot="work/tarocik.jpg">
               <h3 class="sr">Tarocik</h3>
@@ -196,7 +207,7 @@
               <p><a href="https://tarocik.com" target="_blank" rel="noopener">Visit tarocik.com</a></p>
             </div>
           </li>
-          <li class="tile" style="--c: 6 / 9; --cs: 6 / 13; --y: 18%">
+          <li class="tile" style="--a: 1 / 3 / 2 / 4; --as: 1 / 2 / 2 / 3">
             <a class="tile__open" href="https://aniomalie.com" target="_blank" rel="noopener">
               <img src="work/projects/aniomalie-logo-ola-grotkowska.svg" alt="aniomalie logo: a hand-drawn framed picture hanging from a nail" width="800" height="800" loading="lazy" data-shot="work/projects/aniomalie-website-ola-grotkowska.jpg">
               <h3 class="sr">aniomalie</h3>
@@ -206,7 +217,7 @@
               <p><a href="https://aniomalie.com" target="_blank" rel="noopener">Visit aniomalie.com</a></p>
             </div>
           </li>
-          <li class="tile" style="--c: 8 / 13; --cs: 2 / 12; --y: 86%">
+          <li class="tile" style="--a: 1 / 4 / 2 / 7; --as: 2 / 2 / 3 / 3">
             <a class="tile__open" href="https://artsaw.art" target="_blank" rel="noopener">
               <img src="work/projects/artsaw-logo-ola-grotkowska.svg" alt="artsaw logo, black on lime green" width="800" height="500" loading="lazy" data-shot="work/projects/artsaw-website-ola-grotkowska.jpg">
               <h3 class="sr">artsaw</h3>
@@ -214,6 +225,66 @@
             <div class="tile__about">
               <p>Launch website for an art project in Warsaw.</p>
               <p><a href="https://artsaw.art" target="_blank" rel="noopener">Visit artsaw.art</a></p>
+            </div>
+          </li>
+          <li class="tile" style="--a: 2 / 3 / 3 / 5; --as: 3 / 1 / 4 / 3">
+            <a class="tile__open" href="https://ustamagazyn.pl/sklep/" target="_blank" rel="noopener">
+              <img src="work/projects/usta-shop-website-ola-grotkowska.jpg" alt="Online shop of USTA magazine with book covers, by Aleksandra (Ola) Grotkowska" width="1600" height="840" loading="lazy" data-shot="work/projects/usta-shop-website-ola-grotkowska.jpg">
+              <h3 class="sr" lang="pl">Sklep internetowy USTA</h3>
+            </a>
+            <div class="tile__about">
+              <p><a href="https://ustamagazyn.pl/sklep/" target="_blank" rel="noopener">ustamagazyn.pl/sklep</a></p>
+            </div>
+          </li>
+          <li class="tile" style="--a: 2 / 5 / 3 / 7; --as: 4 / 2 / 5 / 3">
+            <a class="tile__open" href="work/projects/edyta-hul-makeup-ola-grotkowska.webp" target="_blank">
+              <img src="work/projects/edyta-hul-makeup-ola-grotkowska.webp" alt="Artist Edyta Hul sitting in a chair in front of a dark red and blue painting, makeup by Aleksandra (Ola) Grotkowska" width="1200" height="800" loading="lazy" data-shot="work/projects/edyta-hul-makeup-ola-grotkowska.webp" data-photo>
+              <h3 class="sr">Artist Edyta Hul makeup for photoshoot</h3>
+            </a>
+            <div class="tile__about"></div>
+          </li>
+          <li class="tile" style="--a: 3 / 1 / 5 / 2; --as: 4 / 1 / 6 / 2">
+            <a class="tile__open" href="https://ustamagazyn.pl/2026/10/przewodnik-po-warszawie/" target="_blank" rel="noopener">
+              <img src="work/projects/usta-warsaw-guide-ola-grotkowska.jpg" alt="Cover of the USTA magazine Warsaw guide: the Palace of Culture above the fog. Layout by Aleksandra (Ola) Grotkowska" width="1000" height="1230" loading="lazy" data-shot="work/projects/usta-warsaw-guide-ola-grotkowska.jpg" data-photo>
+              <h3 class="sr">USTA Warsaw guide</h3>
+            </a>
+            <div class="tile__about">
+              <p>Layout and typesetting of the USTA Warsaw guide.</p>
+              <p><a href="https://ustamagazyn.pl/2026/10/przewodnik-po-warszawie/" target="_blank" rel="noopener">See the guide at ustamagazyn.pl</a></p>
+            </div>
+          </li>
+          <li class="tile" style="--a: 3 / 6 / 4 / 7; --as: 5 / 2 / 6 / 3">
+            <a class="tile__open" href="https://pieknagallery.pl" target="_blank" rel="noopener">
+              <img src="work/projects/piekna-gallery-logo-ola-grotkowska.png" alt="Piękna Gallery logo, white on black" width="900" height="512" loading="lazy" data-shot="work/projects/piekna-gallery-website-ola-grotkowska.jpg">
+              <h3 class="sr">Piękna Gallery</h3>
+            </a>
+            <div class="tile__about">
+              <p>SEO fixes, modernisation and visual upgrades.</p>
+              <p>Piękna is a contemporary art gallery in Warsaw. I modernised their website, refreshed how it looks and improved its SEO. Search Google for <span lang="pl">“galeria sztuki współczesnej warszawa”</span> and it now comes up near the top, much higher than before.</p>
+              <p><a href="https://pieknagallery.pl" target="_blank" rel="noopener">Visit pieknagallery.pl</a></p>
+            </div>
+          </li>
+          <!-- ?demo=1 keeps the invite from sending real replies: never drop it. -->
+          <li class="tile" style="--a: 3 / 2 / 5 / 6; --as: 6 / 1 / 7 / 2">
+            <a class="tile__open" href="https://event.ustamagazyn.pl/xmass-ferment-2026/?demo=1" target="_blank" rel="noopener">
+              <img src="work/projects/usta-ferment-virtual-invite-ola-grotkowska.jpg" alt="Virtual invite: a cream paper envelope closed with a red wax seal, designed by Aleksandra (Ola) Grotkowska" width="1160" height="725" loading="lazy" data-frame="https://event.ustamagazyn.pl/xmass-ferment-2026/?demo=1">
+              <h3 class="sr">Virtual invites</h3>
+            </a>
+            <div class="tile__about">
+              <p>Animated invitations with an online reply form, designed and built by me. This one is for the Xmass Ferment Christmas fair, made for USTA.</p>
+              <p>Tap the seal to open it. This is a demo, so your reply won’t be sent.</p>
+              <p><a href="https://event.ustamagazyn.pl/xmass-ferment-2026/?demo=1" target="_blank" rel="noopener">Open it full screen</a></p>
+            </div>
+          </li>
+          <li class="tile" style="--a: 4 / 6 / 5 / 7; --as: 6 / 2 / 7 / 3">
+            <a class="tile__open" href="https://kissthefrog.com.pl" target="_blank" rel="noopener">
+              <img src="work/projects/kiss-the-frog-logo-ola-grotkowska.svg" alt="Kiss the Frog logo, black on terracotta" width="824" height="500" loading="lazy" data-shot="work/projects/kiss-the-frog-newsletter-ola-grotkowska.jpg">
+              <h3 class="sr">Kiss the Frog</h3>
+            </a>
+            <div class="tile__about">
+              <p>Newsletter system for a fashion brand in Warsaw.</p>
+              <p>I made both parts: the sign-up form on their website and the emails subscribers get, sent with Resend.</p>
+              <p><a href="https://kissthefrog.com.pl" target="_blank" rel="noopener">Visit kissthefrog.com.pl</a></p>
             </div>
           </li>
         </ul>
@@ -226,6 +297,13 @@
         <div class="pages"></div>
       </section>
       -->
+
+      <!-- Creations: the things Ola makes with her hands. Empty for now. Photos go in
+           work/creations/ as <img> tags (with alt text) inside a <div class="pages"> under the line. -->
+      <section id="creations" tabindex="-1" aria-labelledby="h-creations">
+        <h2 class="sr" id="h-creations">Creations</h2>
+        <p class="big">Things I make with my hands.</p>
+      </section>
 
       <section id="contact" tabindex="-1" aria-labelledby="h-contact">
         <h2 class="sr" id="h-contact">Contact</h2>
@@ -243,6 +321,7 @@
   <dialog class="pop" id="pop" aria-labelledby="popTitle">
     <div class="pop__bar"><h2 id="popTitle"></h2><button class="pop__close" type="button">close</button></div>
     <img id="popImg" alt="">
+    <iframe id="popFrame" title="Virtual invite" hidden></iframe>
     <div class="pop__text" id="popText"></div>
   </dialog>
 
@@ -268,13 +347,19 @@
       e.preventDefault();
       const img = a.querySelector('img');
       const big = document.getElementById('popImg');
-      big.src = img.dataset.shot; big.alt = `The ${a.querySelector('h3').textContent} website`;
+      // data-frame = something to click through instead of a picture
+      const frame = document.getElementById('popFrame'), url = img.dataset.frame;
+      big.hidden = !!url; frame.hidden = !url;
+      if (url) frame.src = url; else big.src = img.dataset.shot;
+      big.alt = 'photo' in img.dataset ? img.alt : `The ${a.querySelector('h3').textContent} website`;
+      big.classList.toggle('is-photo', 'photo' in img.dataset); // photos are shown whole
       document.getElementById('popTitle').textContent = a.querySelector('h3').textContent;
       document.getElementById('popText').innerHTML = a.parentElement.querySelector('.tile__about').innerHTML;
       pop.showModal();
       pop.scrollTop = 0;
     }));
     pop.querySelector('.pop__close').addEventListener('click', () => pop.close());
+    pop.addEventListener('close', () => { if (!pop.open) document.getElementById('popFrame').removeAttribute('src'); });
     pop.addEventListener('click', (e) => { if (e.target === pop) pop.close(); });
 
     addEventListener('hashchange', () => { if (pop.open) pop.close(); show(true); });
