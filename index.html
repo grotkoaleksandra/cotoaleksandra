@@ -6,19 +6,24 @@
   <!-- The home page: a basic page about Ola, until the real portfolio is ready.
        A column of categories, one shown at a time. To add one: a link in .cats
        + a <section> with the same id. The Windows 98 desktop: /desktop/.
-       The earlier locked portfolio: /portfolio-old/. -->
+       The earlier locked portfolio: /portfolio-old/.
+       The Polish page, /pl/, is made from this file: after any change here run
+       python3 tools/make-polish.py (it names any text that still needs Polish). -->
   <script>
     // Folder links from when the desktop was the home page (/#sari) go to /desktop/#sari.
     // Names of sections here, now or before, stay on this page.
     (function () {
       var h = location.hash.slice(1);
       var here = ['home', 'work', 'sketchbooks', 'creations', 'contact', 'about', 'experience', 'tarocik', 'showcase', 'top'];
-      if (/^[a-z0-9][a-z0-9-]*$/.test(h) && here.indexOf(h) < 0) location.replace('desktop/#' + h);
+      if (/^[a-z0-9][a-z0-9-]*$/.test(h) && here.indexOf(h) < 0) location.replace('/desktop/#' + h);
     })();
   </script>
   <title>cotoaleksandra · Aleksandra (Ola) Grotkowska, designer in Warsaw</title>
   <meta name="description" content="Aleksandra (Ola) Grotkowska, aka cotoaleksandra: digital designer, web designer, video editor and art director based in Warsaw.">
   <link rel="canonical" href="https://cotoaleksandra.com/">
+  <link rel="alternate" hreflang="en" href="https://cotoaleksandra.com/">
+  <link rel="alternate" hreflang="pl" href="https://cotoaleksandra.com/pl/">
+  <link rel="alternate" hreflang="x-default" href="https://cotoaleksandra.com/">
   <meta name="robots" content="max-image-preview:large">
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="cotoaleksandra">
@@ -66,7 +71,7 @@
         "name": "cotoaleksandra",
         "alternateName": ["Aleksandra Grotkowska", "Ola Grotkowska"],
         "url": "https://cotoaleksandra.com/",
-        "inLanguage": "en",
+        "inLanguage": ["en", "pl"],
         "author": { "@id": "https://cotoaleksandra.com/#person" },
         "publisher": { "@id": "https://cotoaleksandra.com/#person" },
         "about": { "@id": "https://cotoaleksandra.com/#person" }
@@ -103,6 +108,10 @@
     .cats a { display: inline-block; padding: 4px 0; color: var(--mute); text-decoration: none; }
     .cats a:hover { color: var(--fg); }
     .cats a[aria-current] { color: var(--fg); text-decoration: underline; }
+    .lang { margin-top: 28px; color: var(--mute); font-size: 16px; }
+    .lang a { display: inline-block; padding: 4px 0; text-decoration: none; }
+    .lang a:hover { color: var(--fg); }
+    .lang [aria-current] { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
     section { scroll-margin-top: 240px; } /* links to #work open at the very top */
     section:focus { outline: none; }
     .js section:not(.is-on) { display: none; }
@@ -153,7 +162,9 @@
     }
     @media (max-width: 480px) {
       .layout { grid-template-columns: minmax(0, 1fr); padding: 20px; }
-      .side { position: static; }
+      .side { position: relative; top: 0; }
+      .lang { position: absolute; top: 0; right: 0; margin: 0; line-height: 1.3; }
+      .lang a { padding: 10px; margin: -10px; }
       .foot { padding: 0 20px 20px; }
       .name { margin-bottom: 8px; }
       .cats { display: flex; flex-wrap: wrap; gap: 0 22px; }
@@ -177,6 +188,7 @@
           <li><a href="#contact">contact</a></li>
         </ul>
       </nav>
+      <p class="lang"><a href="/pl/" hreflang="pl" lang="pl" aria-label="Polski">PL</a> / <span aria-current="true">ENG</span></p>
     </header>
 
     <main>
@@ -230,10 +242,11 @@
           <li class="tile" style="--a: 2 / 3 / 3 / 5; --as: 3 / 1 / 4 / 3">
             <a class="tile__open" href="https://ustamagazyn.pl/sklep/" target="_blank" rel="noopener">
               <img src="work/projects/usta-shop-website-ola-grotkowska.jpg" alt="Online shop of USTA magazine with book covers, by Aleksandra (Ola) Grotkowska" width="1600" height="840" loading="lazy" data-shot="work/projects/usta-shop-website-ola-grotkowska.jpg">
-              <h3 class="sr" lang="pl">Sklep internetowy USTA</h3>
+              <h3 class="sr">USTA online shop</h3>
             </a>
             <div class="tile__about">
-              <p><a href="https://ustamagazyn.pl/sklep/" target="_blank" rel="noopener">ustamagazyn.pl/sklep</a></p>
+              <p>Online shop for USTA magazine, designed and built by me.</p>
+              <p><a href="https://ustamagazyn.pl/sklep/" target="_blank" rel="noopener">Visit ustamagazyn.pl/sklep</a></p>
             </div>
           </li>
           <li class="tile" style="--a: 2 / 5 / 3 / 7; --as: 4 / 2 / 5 / 3">
@@ -241,7 +254,9 @@
               <img src="work/projects/edyta-hul-makeup-ola-grotkowska.webp" alt="Artist Edyta Hul sitting in a chair in front of a dark red and blue painting, makeup by Aleksandra (Ola) Grotkowska" width="1200" height="800" loading="lazy" data-shot="work/projects/edyta-hul-makeup-ola-grotkowska.webp" data-photo>
               <h3 class="sr">Artist Edyta Hul makeup for photoshoot</h3>
             </a>
-            <div class="tile__about"></div>
+            <div class="tile__about">
+              <p lang="pl">fot. Olga Urbanek</p>
+            </div>
           </li>
           <li class="tile" style="--a: 3 / 1 / 5 / 2; --as: 4 / 1 / 6 / 2">
             <a class="tile__open" href="https://ustamagazyn.pl/2026/10/przewodnik-po-warszawie/" target="_blank" rel="noopener">
@@ -337,6 +352,8 @@
         if (a.hash === '#' + on.id) a.setAttribute('aria-current', 'true');
         else a.removeAttribute('aria-current');
       });
+      // The PL / ENG switch opens the same category in the other language
+      document.querySelector('.lang a').hash = on === sections[0] ? '' : on.id;
       if (focus) on.focus({ preventScroll: true });
       scrollTo(0, 0);
     }

@@ -39,6 +39,9 @@ something broken. Keep it that way.
 
 ```
 index.html            the home page (self-contained). Holds the site's SEO: title, OG, JSON-LD
+pl/index.html         the Polish home page, MADE from index.html by tools/make-polish.py: never
+                      edit it by hand. After any change to index.html run the script; it
+                      lists texts that still need Polish (add them to TEXTS in the script)
 portfolio/            redirects to /
 portfolio-old/        the old portfolio, LOCKED: index.html asks for the password and decrypts
                       portfolio.lock.json in the browser (see "The old portfolio" below)
