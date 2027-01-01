@@ -123,7 +123,7 @@
        logo 8:5, screenshot 40:21, photo 3:2, guide cover 100:123, invite 8:5, black logo 225:128; the Kiss the Frog logo fills what is left) so nothing gets cropped. --a = place on the
        grid (row / column / row end / column end), --as = place on phones and narrow windows.
        For more projects, start a second <ul class="projects"> right under this one. */
-    .projects { display: grid; grid-template-columns: 523fr 102fr 567fr 258fr 102fr 547fr; grid-template-rows: 567fr 433fr 311fr 332fr; aspect-ratio: 2099 / 1643; max-width: 900px; }
+    .projects { display: grid; grid-template-columns: 523fr 102fr 567fr 258fr 102fr 547fr; grid-template-rows: 284fr 283fr 433fr 311fr 332fr; aspect-ratio: 2099 / 1643; max-width: 900px; }
     /* Off-white paper in every frame. Logos are printed in black and show their own
        colours on hover; photos and the envelope keep their colours (--f: none).
        --f = what turns a logo to black ink (coloured backgrounds need more brightness,
@@ -168,7 +168,7 @@
     @media (max-width: 900px) {
       .layout { grid-template-columns: 130px minmax(0, 1fr); gap: 24px; padding: 24px; }
       .side { top: 24px; }
-      .projects { grid-template-columns: 1016fr 1000fr; grid-template-rows: 1000fr 625fr 1058fr 667fr 569fr 635fr; aspect-ratio: 2016 / 4554; max-width: 520px; }
+      .projects { grid-template-columns: 1016fr 1000fr; grid-template-rows: 1000fr 625fr 1058fr 667fr 569fr 635fr 560fr; aspect-ratio: 2016 / 5114; max-width: 520px; }
       .tile { grid-area: var(--as); }
       .foot { padding: 0 24px 24px; }
       .hello { grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -224,7 +224,7 @@
       <section id="work" tabindex="-1" aria-labelledby="h-work">
         <h2 class="sr" id="h-work">Projekty</h2>
         <ul class="projects">
-          <li class="tile tile--card" style="--a: 1 / 1 / 3 / 3; --as: 1 / 1 / 3 / 2; --f: grayscale(1) contrast(1.35) brightness(1.1)">
+          <li class="tile tile--card" style="--a: 1 / 1 / 4 / 3; --as: 1 / 1 / 3 / 2; --f: grayscale(1) contrast(1.35) brightness(1.1)">
             <a class="tile__open" href="https://tarocik.com" target="_blank" rel="noopener">
               <img src="/work/projects/tarocik-tarot-card-ola-grotkowska.svg" alt="Karta tarota ze starą ryciną i napisem Tarocik, ze strony o tarocie, którą zaprojektowała Aleksandra (Ola) Grotkowska" width="800" height="1280" loading="lazy" data-shot="/work/tarocik.jpg">
               <h3 class="sr">Tarocik</h3>
@@ -234,7 +234,7 @@
               <p><a href="https://tarocik.com" target="_blank" rel="noopener">Zobacz tarocik.com</a></p>
             </div>
           </li>
-          <li class="tile" style="--a: 1 / 3 / 2 / 4; --as: 1 / 2 / 2 / 3; --f: grayscale(1) contrast(2.4)">
+          <li class="tile" style="--a: 1 / 3 / 3 / 4; --as: 1 / 2 / 2 / 3; --f: grayscale(1) contrast(2.4)">
             <a class="tile__open" href="https://aniomalie.com" target="_blank" rel="noopener">
               <img src="/work/projects/aniomalie-logo-ola-grotkowska.svg" alt="Logo aniomalie: odręcznie narysowany obrazek w ramie, wiszący na gwoździu" width="800" height="800" loading="lazy" data-shot="/work/projects/aniomalie-website-ola-grotkowska.jpg">
               <h3 class="sr">aniomalie</h3>
@@ -254,7 +254,17 @@
               <p><a href="https://artsaw.art" target="_blank" rel="noopener">Zobacz artsaw.art</a></p>
             </div>
           </li>
-          <li class="tile" style="--a: 2 / 3 / 3 / 5; --as: 3 / 1 / 4 / 3">
+          <li class="tile" style="--a: 2 / 4 / 3 / 7; --as: 7 / 1 / 8 / 3; --f: grayscale(1) contrast(2.4)">
+            <a class="tile__open" href="https://uczta.cotoaleksandra.com" target="_blank" rel="noopener">
+              <img src="/work/projects/uczta-logo-ola-grotkowska.svg" alt="Logo Uczty, czerwone na lnianej bieli" width="1000" height="300" loading="lazy" data-shot="/work/projects/uczta-website-ola-grotkowska.jpg">
+              <h3 class="sr">Uczta</h3>
+            </a>
+            <div class="tile__about">
+              <p>Strona marki Uczta, czyli ręcznie farbowanych obrusów i tkanin Emilii Walędzik. Projekt i wykonanie.</p>
+              <p><a href="https://uczta.cotoaleksandra.com" target="_blank" rel="noopener">Zobacz uczta.cotoaleksandra.com</a></p>
+            </div>
+          </li>
+          <li class="tile" style="--a: 3 / 3 / 4 / 5; --as: 3 / 1 / 4 / 3">
             <a class="tile__open" href="https://ustamagazyn.pl/sklep/" target="_blank" rel="noopener">
               <img src="/work/projects/usta-sklep-logo-ola-grotkowska.svg" alt="Logo USTA z napisem sklep, ze sklepu internetowego, który zaprojektowała Aleksandra (Ola) Grotkowska" width="800" height="420" loading="lazy" data-shot="/work/projects/usta-shop-website-ola-grotkowska.jpg">
               <h3 class="sr">Sklep internetowy USTA</h3>
@@ -264,7 +274,7 @@
               <p><a href="https://ustamagazyn.pl/sklep/" target="_blank" rel="noopener">Zobacz ustamagazyn.pl/sklep</a></p>
             </div>
           </li>
-          <li class="tile" style="--a: 2 / 5 / 3 / 7; --as: 4 / 2 / 5 / 3; --f: none">
+          <li class="tile" style="--a: 3 / 5 / 4 / 7; --as: 4 / 2 / 5 / 3; --f: none">
             <a class="tile__open" href="/work/projects/edyta-hul-makeup-ola-grotkowska.webp" target="_blank">
               <img src="/work/projects/edyta-hul-makeup-ola-grotkowska.webp" alt="Artystka Edyta Hul siedzi w fotelu na tle ciemnego, czerwono-niebieskiego obrazu, makijaż: Aleksandra (Ola) Grotkowska" width="1200" height="800" loading="lazy" data-shot="/work/projects/edyta-hul-makeup-ola-grotkowska.webp" data-photo>
               <h3 class="sr">Makijaż artystki Edyty Hul do sesji zdjęciowej</h3>
@@ -273,7 +283,7 @@
               <p lang="pl">fot. Olga Urbanek</p>
             </div>
           </li>
-          <li class="tile tile--whole" style="--a: 3 / 1 / 5 / 2; --as: 4 / 1 / 6 / 2; --f: none">
+          <li class="tile tile--whole" style="--a: 4 / 1 / 6 / 2; --as: 4 / 1 / 6 / 2; --f: none">
             <a class="tile__open" href="https://ustamagazyn.pl/2026/10/przewodnik-po-warszawie/" target="_blank" rel="noopener">
               <img src="/work/projects/usta-warsaw-guide-ola-grotkowska.jpg" alt="Okładka przewodnika USTA po Warszawie: Pałac Kultury ponad mgłą. Skład: Aleksandra (Ola) Grotkowska" width="1000" height="1230" loading="lazy" data-shot="/work/projects/usta-warsaw-guide-ola-grotkowska.jpg" data-photo>
               <h3 class="sr">Przewodnik USTA po Warszawie</h3>
@@ -283,7 +293,7 @@
               <p><a href="https://ustamagazyn.pl/2026/10/przewodnik-po-warszawie/" target="_blank" rel="noopener">Zobacz przewodnik na ustamagazyn.pl</a></p>
             </div>
           </li>
-          <li class="tile" style="--a: 3 / 6 / 4 / 7; --as: 5 / 2 / 6 / 3; --f: grayscale(1) invert(1)">
+          <li class="tile" style="--a: 4 / 6 / 5 / 7; --as: 5 / 2 / 6 / 3; --f: grayscale(1) invert(1)">
             <a class="tile__open" href="https://pieknagallery.pl" target="_blank" rel="noopener">
               <img src="/work/projects/piekna-gallery-logo-ola-grotkowska.png" alt="Logo Piękna Gallery, białe na czarnym tle" width="900" height="512" loading="lazy" data-shot="/work/projects/piekna-gallery-website-ola-grotkowska.jpg">
               <h3 class="sr">Piękna Gallery</h3>
@@ -295,7 +305,7 @@
             </div>
           </li>
           <!-- ?demo=1 keeps the invite from sending real replies: never drop it. -->
-          <li class="tile tile--object" style="--a: 3 / 2 / 5 / 6; --as: 6 / 1 / 7 / 2; --f: none">
+          <li class="tile tile--object" style="--a: 4 / 2 / 6 / 6; --as: 6 / 1 / 7 / 2; --f: none">
             <a class="tile__open" href="https://event.ustamagazyn.pl/xmass-ferment-2026/?demo=1" target="_blank" rel="noopener">
               <img src="/work/projects/virtual-invite-envelope-ola-grotkowska.jpg" alt="Wirtualne zaproszenie: kremowa koperta z czerwoną pieczęcią lakową, projekt: Aleksandra (Ola) Grotkowska" width="1040" height="648" loading="lazy" data-frame="https://event.ustamagazyn.pl/xmass-ferment-2026/?demo=1">
               <h3 class="sr">Wirtualne zaproszenia</h3>
@@ -306,7 +316,7 @@
               <p><a href="https://event.ustamagazyn.pl/xmass-ferment-2026/?demo=1" target="_blank" rel="noopener">Otwórz na pełnym ekranie</a></p>
             </div>
           </li>
-          <li class="tile" style="--a: 4 / 6 / 5 / 7; --as: 6 / 2 / 7 / 3; --f: grayscale(1) brightness(1.9) contrast(1.4)">
+          <li class="tile" style="--a: 5 / 6 / 6 / 7; --as: 6 / 2 / 7 / 3; --f: grayscale(1) brightness(1.9) contrast(1.4)">
             <a class="tile__open" href="https://kissthefrog.com.pl" target="_blank" rel="noopener">
               <img src="/work/projects/kiss-the-frog-logo-ola-grotkowska.svg" alt="Logo Kiss the Frog, czarne na ceglastym tle" width="824" height="500" loading="lazy" data-shot="/work/projects/kiss-the-frog-newsletter-ola-grotkowska.jpg">
               <h3 class="sr">Kiss the Frog</h3>

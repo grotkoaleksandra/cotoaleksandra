@@ -35,6 +35,9 @@ TEXTS = {
     'Launch website for an art project in Warsaw.': 'Strona na start projektu artystycznego w Warszawie.',
     '>Visit artsaw.art<': '>Zobacz artsaw.art<',
     'USTA logo with the word sklep (shop), from the online shop designed by Aleksandra (Ola) Grotkowska': 'Logo USTA z napisem sklep, ze sklepu internetowego, który zaprojektowała Aleksandra (Ola) Grotkowska',
+    'Uczta logo, red on linen white': 'Logo Uczty, czerwone na lnianej bieli',
+    'Website for Uczta, a brand of hand-dyed tablecloths and fabrics by Emilia Walędzik. Designed and built by me.': 'Strona marki Uczta, czyli ręcznie farbowanych obrusów i tkanin Emilii Walędzik. Projekt i wykonanie.',
+    '>Visit uczta.cotoaleksandra.com<': '>Zobacz uczta.cotoaleksandra.com<',
     '>USTA online shop<': '>Sklep internetowy USTA<',
     'Online shop for USTA magazine, designed and built by me.': 'Sklep internetowy magazynu USTA: projekt i wykonanie.',
     '>Visit ustamagazyn.pl/sklep<': '>Zobacz ustamagazyn.pl/sklep<',
@@ -80,7 +83,7 @@ CHANGES = {
 
 # Texts that are the same in both languages
 SAME = {'Aleksandra (Ola)', 'Grotkowska', 'Aleksandra (Ola) Grotkowska', 'Tarocik', 'aniomalie', 'artsaw',
-        'Piękna Gallery', 'Kiss the Frog', 'fot. Olga Urbanek', 'cotoaleksandra@gmail.com', 'Instagram',
+        'Piękna Gallery', 'Kiss the Frog', 'Uczta', 'fot. Olga Urbanek', 'cotoaleksandra@gmail.com', 'Instagram',
         'work', 'creations', 'contact', 'desktop', 'PL', 'ENG', '/', 'Polski', 'English'}
 
 
