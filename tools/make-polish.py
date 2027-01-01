@@ -16,11 +16,7 @@ TEXTS = {
     'Aleksandra (Ola) Grotkowska, aka cotoaleksandra: digital designer, web designer, video editor and art director based in Warsaw.': 'Aleksandra (Ola) Grotkowska, czyli cotoaleksandra: projektantka stron internetowych i digital designerka, montażystka wideo i art directorka z Warszawy.',
     'content="Digital designer, web designer, video editor and art director based in Warsaw."': 'content="Projektantka stron internetowych i digital designerka, montażystka wideo i art directorka z Warszawy."',
     'content="Aleksandra (Ola) Grotkowska by a window with her dog Karol"': 'content="Aleksandra (Ola) Grotkowska przy oknie z psem Karolem"',
-    # menu
-    '>work</a>': '>projekty</a>',
-    '>creations</a>': '>rękodzieło</a>',
-    '>contact</a>': '>kontakt</a>',
-    '>desktop</a>': '>pulpit</a>',
+    # menu (the menu itself stays English on both pages: Ola's choice)
     'aria-label="Categories"': 'aria-label="Kategorie"',
     # main page
     'Aleksandra (Ola) Grotkowska, digital designer in Warsaw, standing by a window with her dog Karol in her arms': 'Aleksandra (Ola) Grotkowska, projektantka z Warszawy, stoi przy oknie z psem Karolem na rękach',
@@ -38,7 +34,7 @@ TEXTS = {
     'artsaw logo, black on lime green': 'Logo artsaw, czarne na limonkowym tle',
     'Launch website for an art project in Warsaw.': 'Strona na start projektu artystycznego w Warszawie.',
     '>Visit artsaw.art<': '>Zobacz artsaw.art<',
-    'Online shop of USTA magazine with book covers, by Aleksandra (Ola) Grotkowska': 'Sklep internetowy magazynu USTA z okładkami książek, projekt: Aleksandra (Ola) Grotkowska',
+    'USTA logo with the word sklep (shop), from the online shop designed by Aleksandra (Ola) Grotkowska': 'Logo USTA z napisem sklep, ze sklepu internetowego, który zaprojektowała Aleksandra (Ola) Grotkowska',
     '>USTA online shop<': '>Sklep internetowy USTA<',
     'Online shop for USTA magazine, designed and built by me.': 'Sklep internetowy magazynu USTA: projekt i wykonanie.',
     '>Visit ustamagazyn.pl/sklep<': '>Zobacz ustamagazyn.pl/sklep<',
@@ -85,7 +81,7 @@ CHANGES = {
 # Texts that are the same in both languages
 SAME = {'Aleksandra (Ola)', 'Grotkowska', 'Aleksandra (Ola) Grotkowska', 'Tarocik', 'aniomalie', 'artsaw',
         'Piękna Gallery', 'Kiss the Frog', 'fot. Olga Urbanek', 'cotoaleksandra@gmail.com', 'Instagram',
-        'PL', 'ENG', '/', 'Polski', 'English'}
+        'work', 'creations', 'contact', 'desktop', 'PL', 'ENG', '/', 'Polski', 'English'}
 
 
 class Texts(html.parser.HTMLParser):
