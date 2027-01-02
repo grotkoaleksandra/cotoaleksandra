@@ -62,7 +62,12 @@ TEXTS = {
     '>Visit kissthefrog.com.pl<': '>Zobacz kissthefrog.com.pl<',
     'Bürn Yer Boats logo with a smiley inside the O': 'Logo Bürn Yer Boats z buźką w literze O',
     'Website for a video magazine made by its members, designed and built by me.': 'Strona magazynu wideo tworzonego przez jego członków: projekt i wykonanie.',
-    'Members can join, comment and post in the marketplace, and the editors publish everything themselves.': 'Można do niego dołączyć, komentować i dodawać ogłoszenia, a redakcja publikuje wszystko samodzielnie.',
+    'This is a demo with sample stories. In the full version members can join, comment and post in the marketplace, and the editors publish everything themselves.': 'To wersja demonstracyjna z przykładowymi tekstami. W pełnej wersji można dołączyć, komentować i dodawać ogłoszenia, a redakcja publikuje wszystko samodzielnie.',
+    '>Visit Burn Yer Boats<': '>Zobacz Burn Yer Boats<',
+    'Crayon drawing of a smiling blue swordfish carrying a letter on its nose, from Mostly Fish by Aleksandra (Ola) Grotkowska': 'Rysunek kredką: uśmiechnięty niebieski miecznik z listem na nosie, z projektu Mostly Fish, Aleksandra (Ola) Grotkowska',
+    'My own project: I make fish out of paper, wood, paint and whatever else, and they all end up here.': 'Mój własny projekt: robię ryby z papieru, drewna, farby i czego popadnie, a wszystkie trafiają tutaj.',
+    'There will be a mail club too, with something fishy in your letterbox every month. Opening soon.': 'Będzie też klub pocztowy: co miesiąc coś rybnego w Twojej skrzynce. Zapisy wkrótce.',
+    '>Visit Mostly Fish<': '>Zobacz Mostly Fish<',
     # creations, contact
     '>Creations</h2>': '>Rękodzieło</h2>',
     'Things I make with my hands.': 'Rzeczy, które robię własnymi rękami.',
@@ -86,7 +91,7 @@ CHANGES = {
 
 # Texts that are the same in both languages
 SAME = {'Aleksandra (Ola)', 'Grotkowska', 'Aleksandra (Ola) Grotkowska', 'Tarocik', 'aniomalie', 'artsaw',
-        'Piękna Gallery', 'Kiss the Frog', 'Uczta', 'Burn Yer Boats', 'fot. Olga Urbanek', 'cotoaleksandra@gmail.com', 'Instagram',
+        'Piękna Gallery', 'Kiss the Frog', 'Uczta', 'Burn Yer Boats', 'Mostly Fish', 'fot. Olga Urbanek', 'cotoaleksandra@gmail.com', 'Instagram',
         'work', 'creations', 'contact', 'desktop', 'PL', 'ENG', '/', 'Polski', 'English'}
 
 

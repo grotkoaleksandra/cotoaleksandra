@@ -123,7 +123,7 @@
        logo 8:5, screenshot 40:21, photo 3:2, guide cover 100:123, invite 8:5, black logo 225:128; the Kiss the Frog logo fills what is left) so nothing gets cropped. --a = place on the
        grid (row / column / row end / column end), --as = place on phones and narrow windows.
        For more projects, start a second <ul class="projects"> right under this one. */
-    .projects { display: grid; grid-template-columns: 523fr 102fr 567fr 258fr 102fr 547fr; grid-template-rows: 284fr 283fr 433fr 311fr 332fr 284fr; aspect-ratio: 2099 / 1927; max-width: 900px; }
+    .projects { display: grid; grid-template-columns: 523fr 102fr 567fr 258fr 102fr 547fr; grid-template-rows: 284fr 283fr 433fr 311fr 332fr 380fr; aspect-ratio: 2099 / 2023; max-width: 900px; }
     /* Off-white paper in every frame. Logos are printed in black and show their own
        colours on hover; photos and the envelope keep their colours (--f: none).
        --f = what turns a logo to black ink (coloured backgrounds need more brightness,
@@ -136,7 +136,7 @@
     .tile__open::after { content: ""; position: absolute; inset: var(--mat); border: 1px solid #1d1a16; pointer-events: none; }
     .tile--card .tile__open { padding: 0; border: 0; overflow: hidden; }
     .tile--card .tile__open::after { display: none; }
-    .tile--object .tile__open { padding: 7%; } /* a real thing lying in its frame, space all round */
+    .tile--object .tile__open { padding: var(--pad, 7%); } /* a real thing lying in its frame, space all round */
     .tile--object .tile__open img { object-fit: contain; mix-blend-mode: normal; }
     .tile--whole .tile__open { padding: calc(var(--mat) + 5px); }
     .tile--whole .tile__open img { object-fit: contain; }
@@ -168,7 +168,7 @@
     @media (max-width: 900px) {
       .layout { grid-template-columns: 130px minmax(0, 1fr); gap: 24px; padding: 24px; }
       .side { top: 24px; }
-      .projects { grid-template-columns: 1016fr 1000fr; grid-template-rows: 1000fr 625fr 1058fr 667fr 569fr 560fr 635fr 480fr; aspect-ratio: 2016 / 5594; max-width: 520px; }
+      .projects { grid-template-columns: 1016fr 1000fr; grid-template-rows: 1000fr 625fr 1058fr 667fr 569fr 560fr 635fr 480fr 820fr; aspect-ratio: 2016 / 6414; max-width: 520px; }
       .tile { grid-area: var(--as); }
       .foot { padding: 0 24px 24px; }
       .hello { grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -327,16 +327,26 @@
               <p><a href="https://kissthefrog.com.pl" target="_blank" rel="noopener">Zobacz kissthefrog.com.pl</a></p>
             </div>
           </li>
-          <!-- No link for now: the magazine's database is paused, so its site shows an error.
-               When it is running again, link the tile and the pop-up to it. -->
-          <li class="tile" style="--a: 6 / 1 / 7 / 7; --as: 8 / 1 / 9 / 3; --f: grayscale(1) invert(1) contrast(1.3)">
-            <a class="tile__open" href="/work/projects/burn-yer-boats-website-ola-grotkowska.jpg" target="_blank">
-              <img src="/work/projects/burn-yer-boats-logo-ola-grotkowska.svg" alt="Logo Bürn Yer Boats z buźką w literze O" width="1600" height="260" loading="lazy" data-shot="/work/projects/burn-yer-boats-website-ola-grotkowska.jpg">
+          <li class="tile" style="--a: 6 / 1 / 7 / 4; --as: 8 / 1 / 9 / 3; --f: grayscale(1) invert(1) contrast(1.3)">
+            <a class="tile__open" href="https://grotkoaleksandra.github.io/magazine/" target="_blank" rel="noopener">
+              <img src="/work/projects/burn-yer-boats-logo-ola-grotkowska.svg" alt="Logo Bürn Yer Boats z buźką w literze O" width="1600" height="400" loading="lazy" data-shot="/work/projects/burn-yer-boats-website-ola-grotkowska.jpg">
               <h3 class="sr">Burn Yer Boats</h3>
             </a>
             <div class="tile__about">
               <p>Strona magazynu wideo tworzonego przez jego członków: projekt i wykonanie.</p>
-              <p>Można do niego dołączyć, komentować i dodawać ogłoszenia, a redakcja publikuje wszystko samodzielnie.</p>
+              <p>To wersja demonstracyjna z przykładowymi tekstami. W pełnej wersji można dołączyć, komentować i dodawać ogłoszenia, a redakcja publikuje wszystko samodzielnie.</p>
+              <p><a href="https://grotkoaleksandra.github.io/magazine/" target="_blank" rel="noopener">Zobacz Burn Yer Boats</a></p>
+            </div>
+          </li>
+          <li class="tile tile--object" style="--a: 6 / 4 / 7 / 7; --as: 9 / 1 / 10 / 3; --f: none; --pad: 4%">
+            <a class="tile__open" href="https://grotkoaleksandra.github.io/mostly-fish/#club" target="_blank" rel="noopener">
+              <img src="/work/projects/mostly-fish-swordfish-ola-grotkowska.png" alt="Rysunek kredką: uśmiechnięty niebieski miecznik z listem na nosie, z projektu Mostly Fish, Aleksandra (Ola) Grotkowska" width="1600" height="617" loading="lazy" data-shot="/work/projects/mostly-fish-website-ola-grotkowska.jpg">
+              <h3 class="sr">Mostly Fish</h3>
+            </a>
+            <div class="tile__about">
+              <p>Mój własny projekt: robię ryby z papieru, drewna, farby i czego popadnie, a wszystkie trafiają tutaj.</p>
+              <p>Będzie też klub pocztowy: co miesiąc coś rybnego w Twojej skrzynce. Zapisy wkrótce.</p>
+              <p><a href="https://grotkoaleksandra.github.io/mostly-fish/#club" target="_blank" rel="noopener">Zobacz Mostly Fish</a></p>
             </div>
           </li>
         </ul>
